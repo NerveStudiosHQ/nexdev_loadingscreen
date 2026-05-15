@@ -16,5 +16,7 @@ shared_script 'config.lua'
 
 files {
     'html/index.html',
+    'html/main.js',
+    'html/main.css',
     'html/assets/**/*',
 }
