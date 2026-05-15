@@ -24,13 +24,13 @@ Config.Server = {
 --  screen re-skins.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Theme = {
-    primary    = '#a855f7',                    -- main accent
-    secondary  = '#d946ef',                    -- gradient companion
-    tertiary   = '#c084fc',                    -- subtle highlights (icons, glow tints)
+    primary    = '#ffffff',                    -- main accent (pure white)
+    secondary  = '#a3a3a3',                    -- gradient companion (medium gray)
+    tertiary   = '#e5e5e5',                    -- subtle highlights (icons, glow tints)
     text       = '#ffffff',                    -- body text color
-    glow       = 'rgba(168, 85, 247, 0.50)',   -- soft glow under logo / cards
-    cardTint   = 'rgba(28, 14, 48, 0.78)',     -- top color of glass cards
-    cardDeep   = 'rgba(12,  6, 22, 0.88)',     -- bottom color of glass cards
+    glow       = 'rgba(255, 255, 255, 0.35)',  -- soft glow under cards / buttons
+    cardTint   = 'rgba(30, 30, 30, 0.82)',     -- top color of glass cards
+    cardDeep   = 'rgba(8,  8,  8,  0.92)',     -- bottom color of glass cards
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -106,6 +106,46 @@ Config.Songs = {
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
+--  Server stats panel (top-left)
+--
+--  All numbers here are LIVE — server.lua pushes real player count, max slots
+--  (from sv_maxClients) and uptime (from when the resource started) to every
+--  connecting client. You just decide which rows to show and how often to
+--  refresh.
+-- ─────────────────────────────────────────────────────────────────────────────
+Config.Stats = {
+    enabled         = true,
+    showClock       = true,   -- real-world time on the player's machine
+    showUptime      = true,   -- server uptime ("N days N hours")
+    showPlayerCount = true,   -- live count from GetPlayers() + sv_maxClients
+    poll            = 5000,   -- ms between server-side broadcasts
+    timezone        = 'EST',  -- label shown next to the real-world clock
+}
+
+-- ─────────────────────────────────────────────────────────────────────────────
+--  Rotating feature cards (center of screen)
+--
+--  Replace the empty middle with a rotating showcase of your server's
+--  features. Each card has an icon, title, subtitle, description.
+--
+--  Available icons:
+--   'car' | 'home' | 'briefcase' | 'users' | 'sparkles' | 'shield' |
+--   'gift' | 'gamepad' | 'crown' | 'zap' | 'heart' | 'map'
+-- ─────────────────────────────────────────────────────────────────────────────
+Config.Features = {
+    enabled    = true,
+    intervalMs = 6500,
+    items = {
+        { icon = 'car',       title = '200+ Custom Vehicles', subtitle = 'Street machines to supercars', description = 'Drive exclusive rides built just for NEX.' },
+        { icon = 'home',      title = 'Real Estate',          subtitle = 'Buy, sell, decorate',          description = 'Own apartments, mansions and businesses across the city.' },
+        { icon = 'briefcase', title = '40+ Careers',          subtitle = 'Jobs & businesses',            description = 'Mechanic, surgeon, racer, CEO — pick your hustle.' },
+        { icon = 'shield',    title = 'Active Staff',         subtitle = 'Support 24/7',                 description = 'Real humans on call to keep the city running smooth.' },
+        { icon = 'sparkles',  title = 'Weekly Events',        subtitle = 'Heists, races, drops',         description = 'New events drop every Friday at 8 PM EST.' },
+        { icon = 'users',     title = 'Active Community',     subtitle = '64+ players nightly',          description = 'Always something happening, day or night.' },
+    },
+}
+
+-- ─────────────────────────────────────────────────────────────────────────────
 --  Tips that rotate at the bottom
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Tips = {
@@ -122,15 +162,21 @@ Config.Tips = {
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.UI = {
     -- Center hero — flip any of these off if you'd rather not show them
-    showServerLogo    = true,
-    showServerName    = true,
-    showServerTagline = true,
+    showServerLogo    = false,
+    showServerName    = false,
+    showServerTagline = false,
 
     -- Bottom dock
     showMusicPlayer = true,
     showTips        = true,
     showSocialLinks = true,
     showVersion     = true,
+
+    -- Visual layers
+    showStats       = true,   -- top-left server stats panel
+    showFeatures    = true,   -- center rotating feature cards
+    showParticles   = true,   -- floating ambient particles behind everything
+    showVisualizer  = true,   -- audio bars next to track art in the music player
 
     -- Music player behavior
     autoplayMusic = true,

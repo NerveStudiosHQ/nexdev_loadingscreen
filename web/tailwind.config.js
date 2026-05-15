@@ -4,17 +4,21 @@ export default {
     theme: {
         extend: {
             colors: {
+                // Legacy palette kept around so any stray `nex-*` class still
+                // resolves to a sensible color. Theme-aware UI should use the
+                // CSS variables (`var(--brand-primary)` / `.brand-text` /
+                // `.brand-gradient`) instead — those re-skin from Config.Theme.
                 nex: {
-                    50:  '#faf5ff',
-                    100: '#f3e8ff',
-                    200: '#e9d5ff',
-                    300: '#d8b4fe',
-                    400: '#c084fc',
-                    500: '#a855f7',
-                    600: '#9333ea',
-                    700: '#7e22ce',
-                    800: '#6b21a8',
-                    900: '#581c87',
+                    50:  '#fafafa',
+                    100: '#f4f4f5',
+                    200: '#e4e4e7',
+                    300: '#d4d4d8',
+                    400: '#a1a1aa',
+                    500: '#71717a',
+                    600: '#52525b',
+                    700: '#3f3f46',
+                    800: '#27272a',
+                    900: '#18181b',
                 },
             },
             fontFamily: {
@@ -25,19 +29,27 @@ export default {
                     '0%, 100%': { transform: 'translateY(0)' },
                     '50%':      { transform: 'translateY(-14px)' },
                 },
+                'spin-slow': {
+                    '0%':   { transform: 'rotate(0deg)' },
+                    '100%': { transform: 'rotate(360deg)' },
+                },
                 shimmer: {
                     '0%':   { backgroundPosition: '-200% 0' },
                     '100%': { backgroundPosition: '200% 0' },
                 },
+                // Glow pulses by varying spread distance only — the color is
+                // driven by `--brand-glow` so changing Config.Theme.glow
+                // restyles this animation live.
                 glow: {
-                    '0%, 100%': { boxShadow: '0 0 24px rgba(168, 85, 247, 0.45)' },
-                    '50%':      { boxShadow: '0 0 48px rgba(168, 85, 247, 0.85)' },
+                    '0%, 100%': { boxShadow: '0 0 22px 0px var(--brand-glow)' },
+                    '50%':      { boxShadow: '0 0 56px 4px var(--brand-glow)' },
                 },
             },
             animation: {
-                float:   'float 4s ease-in-out infinite',
-                shimmer: 'shimmer 2.4s linear infinite',
-                glow:    'glow 3s ease-in-out infinite',
+                float:       'float 4s ease-in-out infinite',
+                shimmer:     'shimmer 2.4s linear infinite',
+                glow:        'glow 3.6s ease-in-out infinite',
+                'spin-slow': 'spin-slow 2.8s linear infinite',
             },
         },
     },

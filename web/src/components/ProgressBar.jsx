@@ -1,12 +1,18 @@
 import { motion } from 'framer-motion';
 
-export default function ProgressBar({ progress, label }) {
+export default function ProgressBar({ progress }) {
     const pct = Math.round(progress * 100);
     return (
         <div>
-            <div className="flex items-center justify-between px-10 pb-2 text-xs font-bold uppercase tracking-[0.3em] text-white">
-                <span>{label}</span>
-                <span className="tabular-nums">{pct}%</span>
+            <div className="flex items-center justify-between gap-6 px-10 pb-4">
+                <img
+                    src="./assets/loading.png"
+                    alt="Downloading assets"
+                    className="h-14 w-auto animate-float opacity-95"
+                />
+                <p className="text-stroke text-6xl font-black tabular-nums leading-none text-white">
+                    {pct}<span className="text-3xl font-bold text-white/65">%</span>
+                </p>
             </div>
             <div className="relative h-1.5 w-full overflow-hidden bg-white/5">
                 <motion.div

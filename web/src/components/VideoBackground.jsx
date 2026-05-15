@@ -27,15 +27,27 @@ export default function VideoBackground({ src }) {
                         className="absolute inset-0"
                         style={{
                             background: [
-                                'radial-gradient(ellipse at 20% 30%, rgba(168, 85, 247, 0.45) 0%, transparent 55%)',
-                                'radial-gradient(ellipse at 80% 70%, rgba(217, 70, 239, 0.35) 0%, transparent 55%)',
-                                'radial-gradient(ellipse at 50% 50%, rgba(88, 28, 135, 0.30) 0%, transparent 70%)',
-                                'linear-gradient(135deg, #0a0414 0%, #1a0b2e 40%, #050308 100%)',
+                                'radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.10) 0%, transparent 55%)',
+                                'radial-gradient(ellipse at 80% 70%, rgba(200, 200, 200, 0.08) 0%, transparent 55%)',
+                                'radial-gradient(ellipse at 50% 50%, rgba(60, 60, 60, 0.25) 0%, transparent 70%)',
+                                'linear-gradient(135deg, #0a0a0a 0%, #1c1c1c 40%, #050505 100%)',
                             ].join(', '),
                         }}
                     />
                 )}
             </AnimatePresence>
+            {/* Slow aurora wash on top of the video. No mix-blend-mode —
+                blend modes force a full viewport recomposite every frame,
+                which is the main lag culprit. Plain opacity is GPU-cheap. */}
+            <div
+                className="aurora-layer absolute inset-[-20%] opacity-25"
+                style={{
+                    background: [
+                        'radial-gradient(ellipse at 30% 30%, var(--brand-primary) 0%, transparent 50%)',
+                        'radial-gradient(ellipse at 70% 70%, var(--brand-secondary) 0%, transparent 50%)',
+                    ].join(', '),
+                }}
+            />
             <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/55 to-black/85" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.85)_100%)]" />
         </div>

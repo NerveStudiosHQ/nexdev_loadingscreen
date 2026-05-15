@@ -16,6 +16,8 @@ local function pushConfig()
         assets       = Config.Assets,
         songs        = Config.Songs,
         tips         = Config.Tips,
+        stats        = Config.Stats,
+        features     = Config.Features,
         ui           = Config.UI,
         requireClick = Config.RequireClick,
     })
@@ -34,6 +36,14 @@ end)
 RegisterNUICallback('nex:enter', function(_, cb)
     ShutdownLoadingScreenNui()
     cb({ ok = true })
+end)
+
+-- Relay live server stats (player count + uptime) from server.lua into the
+-- NUI. The React side merges this over the placeholder numbers in
+-- Config.Stats so the moment real data arrives, the panel updates.
+RegisterNetEvent('nex:stats', function(stats)
+    if type(stats) ~= 'table' then return end
+    sendUI({ eventName = 'nex:stats', stats = stats })
 end)
 
 -- Auto-dismiss path: when the player session is fully ready, either

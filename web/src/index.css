@@ -5,13 +5,13 @@
 @layer base {
     /* Theme defaults. useFivemBridge overrides these from Config.Theme. */
     :root {
-        --brand-primary:   #a855f7;
-        --brand-secondary: #d946ef;
-        --brand-tertiary:  #c084fc;
+        --brand-primary:   #ffffff;
+        --brand-secondary: #a3a3a3;
+        --brand-tertiary:  #e5e5e5;
         --brand-text:      #ffffff;
-        --brand-glow:      rgba(168, 85, 247, 0.50);
-        --brand-card-tint: rgba(28, 14, 48, 0.78);
-        --brand-card-deep: rgba(12,  6, 22, 0.88);
+        --brand-glow:      rgba(255, 255, 255, 0.35);
+        --brand-card-tint: rgba(30, 30, 30, 0.82);
+        --brand-card-deep: rgba(8,  8,  8,  0.92);
     }
 
     html, body, #root {
@@ -27,7 +27,7 @@
         text-rendering: optimizeLegibility;
     }
     body {
-        background: radial-gradient(circle at top, #1a0b2e 0%, #050308 70%);
+        background: radial-gradient(circle at top, #1a1a1a 0%, #000000 70%);
     }
     /* Force Inter on every element so no system stack sneaks in (e.g. via
        Tailwind's preflight on <button>, <input>, <code>). */
@@ -90,6 +90,32 @@
     .brand-shadow { box-shadow: 0 12px 32px var(--brand-glow); }
     .brand-shadow-lg { box-shadow: 0 20px 56px var(--brand-glow); }
     .brand-drop { filter: drop-shadow(0 8px 32px var(--brand-glow)); }
+}
+
+/* translate3d forces GPU compositing — much cheaper than 2D translate which
+   can fall back to the CPU paint path on some drivers. No scale animation
+   either; scaling forces a re-rasterize each frame. */
+@keyframes particle-float {
+    0%   { transform: translate3d(0, 0, 0); }
+    50%  { transform: translate3d(var(--drift-x, 40px), var(--drift-y, -40px), 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes viz-pulse {
+    from { height: var(--viz-min, 25%); }
+    to   { height: var(--viz-max, 90%); }
+}
+
+/* Aurora: rotation only on the transform axis, no positional offset (that
+   forces a full layer rebuild). Slowed to 45s so any per-frame work is
+   amortized over more time. */
+@keyframes aurora {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    100% { transform: translate3d(0, 0, 0) rotate(360deg); }
+}
+.aurora-layer {
+    animation: aurora 45s linear infinite;
+    will-change: transform;
 }
 
 input[type='range'] {

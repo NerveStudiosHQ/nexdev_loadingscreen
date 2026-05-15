@@ -9,13 +9,13 @@ export const defaultServer = {
 };
 
 export const defaultTheme = {
-    primary:   '#a855f7',
-    secondary: '#d946ef',
-    tertiary:  '#c084fc',
+    primary:   '#ffffff',
+    secondary: '#a3a3a3',
+    tertiary:  '#e5e5e5',
     text:      '#ffffff',
-    glow:      'rgba(168, 85, 247, 0.50)',
-    cardTint:  'rgba(28, 14, 48, 0.78)',
-    cardDeep:  'rgba(12,  6, 22, 0.88)',
+    glow:      'rgba(255, 255, 255, 0.35)',
+    cardTint:  'rgba(30, 30, 30, 0.82)',
+    cardDeep:  'rgba(8,  8,  8,  0.92)',
 };
 
 export const defaultLinks = [
@@ -36,18 +36,52 @@ export const defaultAssets = {
 };
 
 export const defaultUI = {
-    showServerLogo:    true,
-    showServerName:    true,
-    showServerTagline: true,
+    showServerLogo:    false,
+    showServerName:    false,
+    showServerTagline: false,
 
     showMusicPlayer:   true,
     showTips:          true,
     showSocialLinks:   true,
     showVersion:       true,
 
+    showStats:         true,
+    showFeatures:      true,
+    showParticles:     true,
+    showVisualizer:    true,
+
     autoplayMusic:     true,
     initialVolume:     0.5,
     tipIntervalMs:     6000,
+};
+
+export const defaultStats = {
+    enabled:         true,
+    showClock:       true,
+    showUptime:      true,
+    showPlayerCount: true,
+    // These three are placeholders until server.lua fires `nex:stats` —
+    // at which point uptimeSeconds + playerCount + maxPlayers come from
+    // the live server. The `live` flag below flips true once real data
+    // has arrived so the UI can hide the "demo data" badge.
+    playerCount:     0,
+    maxPlayers:      32,
+    uptimeSeconds:   0,
+    live:            false,
+    timezone:        '',
+};
+
+export const defaultFeatures = {
+    enabled:    true,
+    intervalMs: 6500,
+    items: [
+        { icon: 'car',       title: '200+ Custom Vehicles', subtitle: 'Street machines to supercars', description: 'Drive exclusive rides built just for NEX.' },
+        { icon: 'home',      title: 'Real Estate',          subtitle: 'Buy, sell, decorate',          description: 'Own apartments, mansions and businesses across the city.' },
+        { icon: 'briefcase', title: '40+ Careers',          subtitle: 'Jobs & businesses',            description: 'Mechanic, surgeon, racer, CEO — pick your hustle.' },
+        { icon: 'shield',    title: 'Active Staff',         subtitle: 'Support 24/7',                 description: 'Real humans on call to keep the city running smooth.' },
+        { icon: 'sparkles',  title: 'Weekly Events',        subtitle: 'Heists, races, drops',         description: 'New events drop every Friday at 8 PM EST.' },
+        { icon: 'users',     title: 'Active Community',     subtitle: '64+ players nightly',          description: 'Always something happening, day or night.' },
+    ],
 };
 
 export const defaultTips = [

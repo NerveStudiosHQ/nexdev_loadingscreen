@@ -8,6 +8,8 @@ import {
     defaultUI,
     defaultTips,
     defaultSongs,
+    defaultStats,
+    defaultFeatures,
 } from '../config.js';
 
 // Single source of truth for everything the loading screen needs. Receives
@@ -26,6 +28,8 @@ export function useFivemBridge() {
     const [ui, setUI]             = useState(defaultUI);
     const [tips, setTips]         = useState(defaultTips);
     const [songs, setSongs]       = useState(defaultSongs);
+    const [stats, setStats]       = useState(defaultStats);
+    const [features, setFeatures] = useState(defaultFeatures);
     const [ready, setReady]       = useState(false);
 
     useEffect(() => {
@@ -64,6 +68,14 @@ export function useFivemBridge() {
                     if (data.ui)      setUI((u) => ({ ...u, ...data.ui }));
                     if (Array.isArray(data.tips)  && data.tips.length)  setTips(data.tips);
                     if (Array.isArray(data.songs) && data.songs.length) setSongs(data.songs);
+                    if (data.stats)    setStats((s) => ({ ...s, ...data.stats }));
+                    if (data.features) setFeatures((f) => ({ ...f, ...data.features }));
+                    break;
+                case 'nex:stats':
+                    // Live data pushed from server.lua — player count, max
+                    // players, uptime in seconds. Merges over the static
+                    // placeholder values from Config.Stats.
+                    if (data.stats) setStats((s) => ({ ...s, ...data.stats, live: true }));
                     break;
                 case 'nex:ready':
                     setProgress(1);
@@ -91,7 +103,7 @@ export function useFivemBridge() {
         r.setProperty('--brand-card-deep', theme.cardDeep);
     }, [theme]);
 
-    return { progress, server, theme, links, strings, assets, ui, tips, songs, ready };
+    return { progress, server, theme, links, strings, assets, ui, tips, songs, stats, features, ready };
 }
 
 export function openLink(url) {

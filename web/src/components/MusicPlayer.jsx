@@ -1,8 +1,9 @@
 import { Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { formatTime } from '../hooks/useAudioPlayer.js';
+import AudioVisualizer from './AudioVisualizer.jsx';
 
-export default function MusicPlayer({ player }) {
+export default function MusicPlayer({ player, showVisualizer = true }) {
     const { track, isPlaying, currentTime, duration, volume, progress, toggle, next, prev, setVolume } = player;
     if (!track) return null;
 
@@ -11,7 +12,7 @@ export default function MusicPlayer({ player }) {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="glass animate-glow w-[560px] rounded-2xl px-5 py-4"
+            className="glass w-[560px] rounded-2xl px-5 py-4"
         >
             <div className="flex items-center gap-4">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
@@ -25,6 +26,12 @@ export default function MusicPlayer({ player }) {
                     />
                     <div className="absolute inset-0 ring-1 ring-inset ring-white/10" />
                 </div>
+
+                {showVisualizer && (
+                    <div className="shrink-0">
+                        <AudioVisualizer active={isPlaying} bars={5} />
+                    </div>
+                )}
 
                 <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold text-white">{track.name}</p>

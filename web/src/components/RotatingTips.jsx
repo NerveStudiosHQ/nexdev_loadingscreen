@@ -15,7 +15,7 @@ export default function RotatingTips({ tips, intervalMs = 6000 }) {
 
     return (
         <div className="glass pointer-events-none flex max-w-xl items-center gap-3 rounded-full px-5 py-2.5 text-sm font-semibold text-white">
-            <Lightbulb size={16} className="shrink-0 text-nex-300" />
+            <Lightbulb size={16} className="brand-text-2 shrink-0" />
             <AnimatePresence mode="wait">
                 <motion.span
                     key={i}

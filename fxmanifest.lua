@@ -11,6 +11,7 @@ loadscreen_manual_shutdown 'yes'
 loadscreen_cursor 'yes'
 
 client_script 'client.lua'
+server_script 'server.lua'
 
 shared_script 'config.lua'
 
