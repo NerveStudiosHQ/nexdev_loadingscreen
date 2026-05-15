@@ -10,10 +10,10 @@ loadscreen 'html/index.html'
 loadscreen_manual_shutdown 'yes'
 loadscreen_cursor 'yes'
 
-client_script 'client.lua'
-server_script 'server.lua'
+client_script 'lua/client.lua'
+server_script 'lua/server.lua'
 
-shared_script 'config.lua'
+shared_script 'lua/config.lua'
 
 files {
     'html/index.html',
@@ -23,5 +23,5 @@ files {
 }
 
 escrow_ignore {
-    'config.lua'
+    'lua/config.lua'
 }
