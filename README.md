@@ -1,241 +1,166 @@
 # NEX Loading Screen
 
-A premium FiveM loading screen built with **React 18 + Vite + Tailwind CSS** on the
-front end and a small **Lua** client bridge on the FiveM side. Source files compile
-into an obfuscated single-file bundle so you can ship the resource without giving
-away your source.
+> Premium FiveM loading screen by **NEX Development** | **Donk**.
 
-> Made by **NEX Development** | **Donk**
+## Install
 
-## Features
-
-- Animated video backgrounds that cross-fade with each track
-- Glassmorphic music player (Play / Pause / Skip / Volume / Seek bar)
-- Server header with animated logo and tagline
-- Real-time progress bar wired into FiveM's `initFunctionInvoking` / `performMapLoadFunction` events
-- Rotating tips footer (configurable from Lua)
-- Social link buttons (Discord / Store / Website) using the `openUrl` native
-- "Enter Server" overlay that appears once the player has spawned (optional)
-- Keyboard shortcuts: `Space` to play/pause, `←` / `→` to skip tracks
-
-## File structure
-
-```
-nex_loadingscreen/
-├── fxmanifest.lua          # FiveM manifest
-├── config.lua              # Server-side config (forwarded to the UI)
-├── client.lua              # Lua bridge — pushes config, listens for "Enter"
-├── README.md
-├── web/                    # React/Vite/Tailwind source — dev-only, never shipped
-│   ├── package.json
-│   ├── vite.config.js
-│   ├── tailwind.config.js
-│   ├── postcss.config.js
-│   ├── index.html          # Vite entry template
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       ├── index.css
-│       ├── config.js       # default songs/links (overridden by Lua at runtime)
-│       ├── components/
-│       │   ├── VideoBackground.jsx
-│       │   ├── ServerHeader.jsx
-│       │   ├── MusicPlayer.jsx
-│       │   ├── ProgressBar.jsx
-│       │   ├── RotatingTips.jsx
-│       │   ├── SocialLinks.jsx
-│       │   └── EnterServer.jsx
-│       └── hooks/
-│           ├── useFivemBridge.js
-│           └── useAudioPlayer.js
-└── html/                   # Build output — THIS is what FiveM loads
-    ├── index.html
-    ├── main.js             # minified + obfuscated bundle
-    ├── main.css
-    └── assets/             # audio/, images/, logo.png, etc.
-```
-
-## Installation
-
-1. Drop the folder into your server resources (path can stay `[nex]/nex_loadingscreen`).
+1. Drop the folder into your server's `resources/` directory.
 2. Add `ensure nex_loadingscreen` to your `server.cfg`.
-3. Restart the server. The pre-built bundle in `html/` is shipped, so you don't
-   need Node installed on the game server.
+3. Restart the server.
 
-## Customising
+That's it. The loading screen will appear the next time a player connects.
 
-> **Everything is configured in `config.lua`. No rebuild ever required.**
-> The one thing that's not configurable is the small "Created by NEX Development"
-> watermark in the bottom-right — that's the author signature.
+## Customise everything in `config.lua`
 
-`config.lua` exposes every screen-visible knob as a single table. Edit, restart
-the resource, you're done.
+`config.lua` is the only file you ever need to touch. Every text string,
+color, link, song, tip, and toggle on the loading screen is in there.
 
-| Section            | What it controls                                                  |
-| ------------------ | ----------------------------------------------------------------- |
-| `Config.Server`    | Server name, tagline, version number shown top-right              |
-| `Config.Theme`     | All colors — primary/secondary gradients, glow, card tint, text   |
-| `Config.Links`     | Bottom-left social buttons — label, URL, icon, enabled/hidden     |
-| `Config.Strings`   | UI text — "Version", "Loading the city…", "Enter Server", etc.    |
-| `Config.Assets`    | Path to the center server logo                                    |
-| `Config.Songs`     | Track list (audio + cover art + optional background video)        |
-| `Config.Tips`      | Rotating tip lines at the bottom                                  |
-| `Config.UI`        | Show/hide each section, autoplay, initial volume, tip interval    |
-| `Config.RequireClick` / `Config.ReadyDelay` | Auto-dismiss vs "click to enter"          |
+After editing `config.lua`, restart the resource:
 
-### Re-skinning the entire loading screen
-
-Change two colors and the whole UI re-themes — gradients, glow, progress bar,
-buttons, volume slider, the lot:
-
-```lua
-Config.Theme = {
-    primary   = '#22d3ee',                    -- cyan accent
-    secondary = '#3b82f6',                    -- blue gradient pair
-    glow      = 'rgba(34, 211, 238, 0.50)',
-    -- ...
-}
+```
+restart nex_loadingscreen
 ```
 
-### Adding / removing social buttons
+## Quick recipes
 
-```lua
-Config.Links = {
-    { key = 'discord',  icon = 'discord',  enabled = true, label = 'Join Discord',
-      url = 'https://discord.gg/yours' },
-    { key = 'youtube',  icon = 'youtube',  enabled = true, label = 'YouTube',
-      url = 'https://youtube.com/yours' },
-    { key = 'rules',    icon = 'link',     enabled = true, label = 'Rules',
-      url = 'https://yours.com/rules' },
-}
-```
-
-Available `icon` values: `discord`, `store`, `globe`, `twitter`, `youtube`,
-`instagram`, `github`, `link`.
-
-### Adding songs
-
-Drop the `.mp3` and cover art into `html/assets/audio/` and `html/assets/images/`,
-then add a row:
-
-```lua
-table.insert(Config.Songs, {
-    name   = 'Track Name',
-    artist = 'Artist',
-    song   = './assets/audio/track.mp3',
-    image  = './assets/images/cover.png',
-    video  = './assets/videos/bg.mp4',   -- optional
-})
-```
-
-### Server logo
-
-Drop your logo into `html/assets/logo.png` (or anywhere under `html/assets/`)
-and update `Config.Assets.serverLogo`.
-
-### Hiding sections
-
-```lua
--- Center hero (each piece can be flipped off independently)
-Config.UI.showServerLogo    = false  -- hide the big center logo
-Config.UI.showServerName    = false  -- hide the server name heading
-Config.UI.showServerTagline = false  -- hide the tagline subtext
-
--- Bottom dock
-Config.UI.showMusicPlayer = false    -- no music player
-Config.UI.showTips        = false    -- no rotating tips
-Config.UI.showSocialLinks = false    -- no Discord/Store buttons
-Config.UI.showVersion     = false    -- no version badge
-```
-
-Set all three center toggles to `false` and the only thing left on screen is
-the background, the bottom dock, and the watermark — clean minimal look.
-
-### Auto-dismiss vs "Enter Server" button
-
-```lua
-Config.RequireClick = true   -- show the "Enter Server" overlay
-Config.RequireClick = false  -- auto-dismiss after Config.ReadyDelay
-```
-
----
-
-## Advanced (rebuild required)
-
-| Thing to change                  | File                            |
-| -------------------------------- | ------------------------------- |
-| Component layout / animations    | `web/src/components/**`         |
-| New icon options for `Config.Links` | `web/src/components/SocialLinks.jsx` (`ICONS` map) |
-| Adding new config sections       | `config.lua` + `client.lua` + `web/src/hooks/useFivemBridge.js` |
-
-### Branding (no rebuild needed)
-
-Edit `config.lua`. Values are pushed to the React UI on game-load via
-`SendLoadingScreenMessage`, so you can change the server name, tagline,
-Discord / store URLs and rotating tips without touching the build.
+### Server name, tagline, version
 
 ```lua
 Config.Server = {
     name    = 'Your Server',
     tagline = 'Your tagline here.',
-    discord = 'https://discord.gg/yours',
-    store   = 'https://yours.tebex.io/',
-    website = 'https://yours.com',
     version = '1.0.0',
 }
 ```
 
-### Tracks, layout, animations (rebuild required)
+### Re-skin the whole UI with two colors
 
-Tracks live in `web/src/config.js`. Component styling is in `web/src/components/**`.
-After any change, `cd web && npm run build` and ship the updated `html/` folder.
-
-```js
-// web/src/config.js
-export const songs = [
-    { name: 'Track', artist: 'Artist',
-      song: './assets/audio/file.mp3',
-      image: './assets/images/cover.png',
-      video: 'https://.../background.mp4' }, // optional
-];
+```lua
+Config.Theme.primary   = '#22d3ee'                 -- main accent
+Config.Theme.secondary = '#3b82f6'                 -- gradient pair
+Config.Theme.glow      = 'rgba(34, 211, 238, 0.5)' -- soft glow
 ```
 
-Drop your `.mp3` / `.png` files into `html/assets/audio` and
-`html/assets/images` — these paths are preserved by the build (Vite's
-`emptyOutDir: false`).
+Every button, progress bar fill, icon accent and floating particle re-tints
+automatically.
+
+### Social buttons (bottom-left)
+
+```lua
+Config.Links = {
+    { key = 'discord', icon = 'discord', enabled = true,
+      label = 'Discord', url = 'https://discord.gg/yours' },
+    { key = 'store',   icon = 'store',   enabled = true,
+      label = 'Store',   url = 'https://yours.tebex.io/' },
+    { key = 'website', icon = 'globe',   enabled = true,
+      label = 'Website', url = 'https://yours.com' },
+}
+```
+
+Available icons: `discord`, `store`, `globe`, `twitter`, `youtube`,
+`instagram`, `github`, `link`. Set `enabled = false` to hide a row.
+
+### Music
+
+Drop `.mp3` files into `html/assets/audio/` and cover art into
+`html/assets/images/`, then list them:
+
+```lua
+Config.Songs = {
+    {
+        name   = 'Track Name',
+        artist = 'Artist',
+        song   = './assets/audio/track.mp3',
+        image  = './assets/images/cover.png',
+        video  = 'https://your-cdn/background.mp4',  -- optional video bg
+    },
+}
+```
+
+### Server logo
+
+Replace `html/assets/logo.png` with your own image, or change the path:
+
+```lua
+Config.Assets.serverLogo = './assets/my-logo.png'
+```
+
+### Hide pieces you don't want
+
+```lua
+-- Center hero
+Config.UI.showServerLogo    = false
+Config.UI.showServerName    = false
+Config.UI.showServerTagline = false
+
+-- Bottom dock
+Config.UI.showMusicPlayer = false
+Config.UI.showTips        = false
+Config.UI.showSocialLinks = false
+Config.UI.showVersion     = false
+
+-- Decorations
+Config.UI.showStats      = false   -- top-left stats panel
+Config.UI.showFeatures   = false   -- center rotating cards
+Config.UI.showParticles  = false   -- floating ambient particles
+Config.UI.showVisualizer = false   -- audio bars in the music player
+```
+
+### Feature carousel (center)
+
+```lua
+Config.Features.items = {
+    { icon = 'car',  title = '200+ Vehicles',
+      subtitle = 'Street to supercars',
+      description = 'Exclusive rides you won\'t find elsewhere.' },
+    -- add as many as you like
+}
+```
+
+Available icons: `car`, `home`, `briefcase`, `users`, `sparkles`, `shield`,
+`gift`, `gamepad`, `crown`, `zap`, `heart`, `map`.
+
+### Tips that rotate at the bottom
+
+```lua
+Config.Tips = {
+    'Press F1 to open the menu.',
+    'Join our Discord for events.',
+    -- as many as you want
+}
+```
 
 ### Auto-dismiss vs "Enter Server" button
 
-In `config.lua`:
-
 ```lua
-Config.RequireClick = true   -- show the "Enter Server" overlay
-Config.RequireClick = false  -- auto-dismiss after Config.ReadyDelay
+Config.RequireClick = true   -- player clicks "Enter Server" to start
+Config.RequireClick = false  -- auto-dismiss when the game is ready
 ```
 
-## Development
+## Live data (no setup required)
 
-```bash
-cd web
-npm install     # one-time
-npm run dev     # hot-reload UI at http://localhost:5173 (outside FiveM)
-npm run build   # produces obfuscated ../html/main.js + ../html/main.css
-```
+The stats panel in the top-left automatically pulls:
 
-The build uses Terser (mangling + 3-pass compress) followed by
-[javascript-obfuscator](https://github.com/javascript-obfuscator/javascript-obfuscator)
-via `rollup-plugin-obfuscator` — string array with base64 encoding, control
-flow flattening, dead-code injection, hexadecimal identifiers. Only the
-contents of `html/` need to be distributed.
+- **Players online** — from `GetPlayers()` + `sv_maxClients`
+- **Server uptime** — from when this resource started
+- **Player's real-world clock** — from their machine
 
-## Keyboard
+No external script or database needed. The numbers update live as players
+join and leave.
 
-| Key       | Action            |
-| --------- | ----------------- |
-| `Space`   | Play / pause song |
-| `→`       | Next track        |
-| `←`       | Previous track    |
+## Keyboard shortcuts (while loading)
 
-## License
+| Key      | Action            |
+| -------- | ----------------- |
+| `Space`  | Play / pause song |
+| `→`      | Next track        |
+| `←`      | Previous track    |
 
-Released for use on your own FiveM server. Don't redistribute the source.
+## Support
+
+Issues, custom theming, or feature requests — reach out to **NEX Development**
+on Discord.
+
+---
+
+Made by **NEX Development** | **Donk**

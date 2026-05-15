@@ -21,3 +21,7 @@ files {
     'html/main.css',
     'html/assets/**/*',
 }
+
+escrow_ignore {
+    'config.lua'
+}
