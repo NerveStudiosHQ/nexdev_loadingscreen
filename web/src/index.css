@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Theme defaults. useFivemBridge overrides these from Config.Theme. */
+    :root {
+        --brand-primary:   #a855f7;
+        --brand-secondary: #d946ef;
+        --brand-tertiary:  #c084fc;
+        --brand-text:      #ffffff;
+        --brand-glow:      rgba(168, 85, 247, 0.50);
+        --brand-card-tint: rgba(28, 14, 48, 0.78);
+        --brand-card-deep: rgba(12,  6, 22, 0.88);
+    }
+
+    html, body, #root {
+        @apply h-full w-full m-0 p-0 font-display select-none;
+        font-family: 'Inter', system-ui, sans-serif !important;
+        /* Base weight is 500 (medium) — Inter at 400 reads too thin against
+           video backgrounds. All readable text inherits this and components
+           can bump heavier (600/700/800) but never lighter. */
+        font-weight: 500;
+        color: var(--brand-text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+    body {
+        background: radial-gradient(circle at top, #1a0b2e 0%, #050308 70%);
+    }
+    /* Force Inter on every element so no system stack sneaks in (e.g. via
+       Tailwind's preflight on <button>, <input>, <code>). */
+    *, *::before, *::after {
+        font-family: inherit;
+    }
+}
+
+@layer utilities {
+    /* FiveM's CEF does not render backdrop-filter, so we fake glassmorphism
+       with a semi-opaque gradient + inset highlight + outer shadow. Looks
+       rich in-game without depending on what's behind the element. */
+    .glass {
+        background: linear-gradient(
+            135deg,
+            var(--brand-card-tint) 0%,
+            var(--brand-card-deep) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.06),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+            0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+    .glass-strong {
+        background: linear-gradient(
+            135deg,
+            rgba(18, 8, 32, 0.92) 0%,
+            rgba(8, 4, 16, 0.96) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.08),
+            0 16px 48px rgba(0, 0, 0, 0.70);
+    }
+    .shimmer-bar {
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            var(--brand-primary) 35%,
+            var(--brand-secondary) 50%,
+            var(--brand-primary) 65%,
+            transparent 100%
+        );
+        background-size: 200% 100%;
+    }
+    .text-stroke {
+        text-shadow:
+            0 0 12px var(--brand-glow),
+            0 0 24px var(--brand-glow);
+    }
+    .brand-gradient {
+        background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    }
+    .brand-gradient-tri {
+        background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary), var(--brand-tertiary));
+    }
+    .brand-text { color: var(--brand-primary); }
+    .brand-text-2 { color: var(--brand-tertiary); }
+    .brand-shadow { box-shadow: 0 12px 32px var(--brand-glow); }
+    .brand-shadow-lg { box-shadow: 0 20px 56px var(--brand-glow); }
+    .brand-drop { filter: drop-shadow(0 8px 32px var(--brand-glow)); }
+}
+
+input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--brand-primary);
+    cursor: pointer;
+    box-shadow: 0 0 12px var(--brand-glow);
+}
+input[type='range']::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--brand-primary);
+    cursor: pointer;
+    border: none;
+}

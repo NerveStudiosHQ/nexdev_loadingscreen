@@ -1,0 +1,13 @@
+web/node_modules/
+web/.vite/
+web/dist/
+*.log
+
+# Built artifacts that ship to FiveM live in html/ — keep them, but
+# ignore any stray dev caches Vite might drop.
+html/.vite/
+
+# Editor noise
+.DS_Store
+.vscode/
+.idea/
