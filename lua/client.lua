@@ -2,8 +2,21 @@
 -- Forwards every section of Config to the React UI, then shuts the loading
 -- screen down once the player is fully spawned in the world.
 
+-- Gate every NUI write on this flag so background threads (config replay,
+-- stats poll, periodic broadcasts) stop the instant the loading screen is
+-- shut down. Otherwise SendLoadingScreenMessage logs a "called while the
+-- loading screen was shut down" warning in F8.
+local shutdown = false
+
 local function sendUI(payload)
+    if shutdown then return end
     SendLoadingScreenMessage(json.encode(payload))
+end
+
+local function shutdownLoadingScreen()
+    if shutdown then return end
+    shutdown = true
+    ShutdownLoadingScreenNui()
 end
 
 local function pushConfig()
@@ -27,6 +40,7 @@ end
 -- up regardless of which mounts first.
 CreateThread(function()
     for _ = 1, 30 do
+        if shutdown then return end
         pushConfig()
         Wait(250)
     end
@@ -34,7 +48,7 @@ end)
 
 -- Listen for the React UI signalling the player clicked "Enter Server".
 RegisterNUICallback('nex:enter', function(_, cb)
-    ShutdownLoadingScreenNui()
+    shutdownLoadingScreen()
     cb({ ok = true })
 end)
 
@@ -52,18 +66,30 @@ end)
 -- Actively request stats during the loading window AND replay the cached
 -- copy to the NUI on every tick. Two races to win:
 --   1) The first request can drop if our net session isn't fully up yet,
---      so we retry to make sure the server actually replies.
+--      so we retry rapidly to nail down the moment it becomes receivable.
 --   2) Stats can arrive before React has mounted its message listener, so
 --      replaying the cached value each tick guarantees the panel populates
---      within ~250ms of the UI being ready instead of waiting 5s for the
---      next server broadcast.
+--      within ~100ms of the UI being ready instead of waiting for the next
+--      server broadcast.
+-- Two phases: aggressive 100ms polling for the first 3s, then back off to
+-- 500ms for another 10s — by then either the data has landed or the server's
+-- 5s periodic broadcast covers steady-state.
 CreateThread(function()
-    for _ = 1, 40 do
+    for _ = 1, 30 do
+        if shutdown then return end
         TriggerServerEvent('nex:requestStats')
         if cachedStats then
             sendUI({ eventName = 'nex:stats', stats = cachedStats })
         end
-        Wait(250)
+        Wait(100)
+    end
+    for _ = 1, 20 do
+        if shutdown then return end
+        TriggerServerEvent('nex:requestStats')
+        if cachedStats then
+            sendUI({ eventName = 'nex:stats', stats = cachedStats })
+        end
+        Wait(500)
     end
 end)
 
@@ -74,6 +100,6 @@ AddEventHandler('playerSpawned', function()
     if Config.RequireClick then
         sendUI({ eventName = 'nex:ready' })
     else
-        ShutdownLoadingScreenNui()
+        shutdownLoadingScreen()
     end
 end)
