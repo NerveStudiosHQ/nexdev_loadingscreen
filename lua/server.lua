@@ -41,11 +41,10 @@ AddEventHandler('playerDropped', function()
     pushAll()
 end)
 
--- When a player starts connecting, fire stats at their source as soon as
--- their NUI is likely ready (a small defer to let client.lua wire up).
-AddEventHandler('playerConnecting', function(_, _, _)
-    local src = source
-    SetTimeout(750, function()
-        pushOne(src)
-    end)
+-- Loading-screen clients can't be reached by server-pushed events until their
+-- net session is fully up, and they may miss the periodic broadcast window.
+-- So they explicitly ask for stats once their NUI is ready, and we reply to
+-- just that source — this is what actually fills the panel during loading.
+RegisterNetEvent('nex:requestStats', function()
+    pushOne(source)
 end)

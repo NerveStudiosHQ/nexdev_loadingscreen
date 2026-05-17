@@ -46,6 +46,17 @@ RegisterNetEvent('nex:stats', function(stats)
     sendUI({ eventName = 'nex:stats', stats = stats })
 end)
 
+-- Actively request stats during the loading window. The server also
+-- broadcasts on a 5s tick, but the very first request may drop if our net
+-- session isn't fully up yet — retry a handful of times to guarantee the
+-- panel populates promptly instead of sitting empty until the next tick.
+CreateThread(function()
+    for _ = 1, 10 do
+        TriggerServerEvent('nex:requestStats')
+        Wait(750)
+    end
+end)
+
 -- Auto-dismiss path: when the player session is fully ready, either
 -- shutdown immediately or arm the "click to enter" overlay.
 AddEventHandler('playerSpawned', function()
