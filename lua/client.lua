@@ -41,19 +41,29 @@ end)
 -- Relay live server stats (player count + uptime) from server.lua into the
 -- NUI. The React side merges this over the placeholder numbers in
 -- Config.Stats so the moment real data arrives, the panel updates.
+local cachedStats = nil
+
 RegisterNetEvent('nex:stats', function(stats)
     if type(stats) ~= 'table' then return end
+    cachedStats = stats
     sendUI({ eventName = 'nex:stats', stats = stats })
 end)
 
--- Actively request stats during the loading window. The server also
--- broadcasts on a 5s tick, but the very first request may drop if our net
--- session isn't fully up yet — retry a handful of times to guarantee the
--- panel populates promptly instead of sitting empty until the next tick.
+-- Actively request stats during the loading window AND replay the cached
+-- copy to the NUI on every tick. Two races to win:
+--   1) The first request can drop if our net session isn't fully up yet,
+--      so we retry to make sure the server actually replies.
+--   2) Stats can arrive before React has mounted its message listener, so
+--      replaying the cached value each tick guarantees the panel populates
+--      within ~250ms of the UI being ready instead of waiting 5s for the
+--      next server broadcast.
 CreateThread(function()
-    for _ = 1, 10 do
+    for _ = 1, 40 do
         TriggerServerEvent('nex:requestStats')
-        Wait(750)
+        if cachedStats then
+            sendUI({ eventName = 'nex:stats', stats = cachedStats })
+        end
+        Wait(250)
     end
 end)
 
