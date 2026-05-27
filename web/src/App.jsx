@@ -72,7 +72,9 @@ export default function App() {
                         )}
                     </div>
                     <div className="flex justify-end">
-                        <BrandLogo createdByLabel={strings.createdBy} />
+                        {ui.showBrandLogo && (
+                            <BrandLogo createdByLabel={strings.createdBy} />
+                        )}
                     </div>
                 </div>
                 <ProgressBar progress={progress} />

@@ -1,9 +1,6 @@
 -- NEX Loading Screen — shared config
 -- Everything in this file is forwarded to the React UI at runtime so you can
 -- customize the loading screen without ever rebuilding the bundle.
---
--- The ONE thing that is not configurable is the "Created by NEX Development"
--- watermark in the bottom-right — that's the author signature.
 
 Config = {}
 
@@ -171,6 +168,7 @@ Config.UI = {
     showTips        = true,
     showSocialLinks = true,
     showVersion     = true,
+    showBrandLogo   = false,   -- "Created by NEX Development" watermark (bottom-right)
 
     -- Visual layers
     showStats       = true,   -- top-left server stats panel

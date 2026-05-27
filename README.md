@@ -98,6 +98,7 @@ Config.UI.showMusicPlayer = false
 Config.UI.showTips        = false
 Config.UI.showSocialLinks = false
 Config.UI.showVersion     = false
+Config.UI.showBrandLogo   = false   -- "Created by NEX" watermark (bottom-right)
 
 -- Decorations
 Config.UI.showStats      = false   -- top-left stats panel

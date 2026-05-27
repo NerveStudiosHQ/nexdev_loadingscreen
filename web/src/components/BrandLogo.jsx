@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 
-// The NEX Development author watermark. This is the ONE thing in this resource
-// that is intentionally not server-owner configurable — the URL, the caption,
-// and the placement are all locked in. Server owners customize everything else.
+// The NEX Development author watermark. Visibility is controlled by
+// Config.UI.showBrandLogo — App.jsx skips rendering this component when off.
 const BRAND_LOGO =
     'https://r2.fivemanage.com/R7IAid9kRm2Lfcw4iVs2o/ZEX-dev-banner-1000x1000-removebg-preview.png';
 

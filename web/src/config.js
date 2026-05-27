@@ -44,6 +44,7 @@ export const defaultUI = {
     showTips:          true,
     showSocialLinks:   true,
     showVersion:       true,
+    showBrandLogo:     true,
 
     showStats:         true,
     showFeatures:      true,
