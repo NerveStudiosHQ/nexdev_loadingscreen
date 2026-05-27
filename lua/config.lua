@@ -8,7 +8,7 @@ Config = {}
 --  Server identity
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Server = {
-    name    = 'NEX Roleplay',
+    name    = 'NEX RP',
     tagline = 'Where the city never sleeps.',
     version = '1.0.0',
 }
@@ -21,13 +21,13 @@ Config.Server = {
 --  screen re-skins.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Theme = {
-    primary    = '#ffffff',                    -- main accent (pure white)
-    secondary  = '#a3a3a3',                    -- gradient companion (medium gray)
-    tertiary   = '#e5e5e5',                    -- subtle highlights (icons, glow tints)
-    text       = '#ffffff',                    -- body text color
-    glow       = 'rgba(255, 255, 255, 0.35)',  -- soft glow under cards / buttons
-    cardTint   = 'rgba(30, 30, 30, 0.82)',     -- top color of glass cards
-    cardDeep   = 'rgba(8,  8,  8,  0.92)',     -- bottom color of glass cards
+    primary    = '#3b82f6',                    -- main accent (vivid blue)
+    secondary  = '#1e40af',                    -- gradient companion (deep navy)
+    tertiary   = '#93c5fd',                    -- subtle highlights (icy light blue)
+    text       = '#ffffff',                    -- body text color (kept white for legibility)
+    glow       = 'rgba(59, 130, 246, 0.45)',   -- soft blue glow under cards / buttons
+    cardTint   = 'rgba(20, 30, 50, 0.82)',     -- top color of glass cards (subtle blue tint)
+    cardDeep   = 'rgba(5,  10, 25, 0.92)',     -- bottom color of glass cards (deep navy)
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -37,9 +37,9 @@ Config.Theme = {
 --  it to anything (e.g. 'Join the Discord', 'Forums', 'Rules').
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Links = {
-    { key = 'discord', icon = 'discord', enabled = true,  label = 'Discord', url = 'https://discord.gg/sanctionedrp'  },
-    { key = 'store',   icon = 'store',   enabled = true,  label = 'Store',   url = 'https://sanctioned-rp.tebex.io/'   },
-    { key = 'website', icon = 'globe',   enabled = true,  label = 'Website', url = 'https://nex-rp.com'                 },
+    { key = 'discord', icon = 'discord', enabled = true,  label = 'Discord', url = 'https://discord.gg/nexdev' },
+    { key = 'store',   icon = 'store',   enabled = true,  label = 'Store',   url = 'https://nexdevelopment.tebex.io/' },
+    { key = 'website', icon = 'globe',   enabled = true,  label = 'Website', url = 'https://nexdevelopment.xyz' },
     -- Add as many extra rows as you like. Available icons:
     -- 'discord' | 'store' | 'globe' | 'twitter' | 'youtube' | 'instagram' | 'github' | 'link'
 }
@@ -76,13 +76,13 @@ Config.Songs = {
         image  = './assets/images/mycup.png',
         video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/8be1a2ae-3532-401b-b922-7dd5edd2e1a8.mp4',
     },
-    {
-        name   = 'For Me',
-        artist = 'Loe Shimmy & Brent Faiyaz',
-        song   = './assets/audio/forme.mp3',
-        image  = './assets/images/forme.png',
-        video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/978cf8fa-cbb3-4ef2-a605-3a28ae341dc5.mp4',
-    },
+    -- {
+    --     name   = 'For Me',
+    --     artist = 'Loe Shimmy & Brent Faiyaz',
+    --     song   = './assets/audio/forme.mp3',
+    --     image  = './assets/images/forme.png',
+    --     video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/978cf8fa-cbb3-4ef2-a605-3a28ae341dc5.mp4',
+    -- },
     {
         name   = 'Real Big',
         artist = 'Mannie Fresh',
@@ -97,9 +97,9 @@ Config.Songs = {
         image  = './assets/images/BunnaSumma.png',
         video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/715fe4a3-309c-4481-82d1-29fba9ff6c24.mp4',
     },
-    { name = 'Wanna Be', artist = 'Various', song = './assets/audio/wanna_be.mp3', image = './assets/images/glo.png' },
-    { name = 'Thought',  artist = 'Various', song = './assets/audio/thought.mp3',  image = './assets/images/est.jpg' },
-    { name = 'Fam',      artist = 'Various', song = './assets/audio/fam.mp3',      image = './assets/images/fam.jpg' },
+    -- { name = 'Wanna Be', artist = 'Various', song = './assets/audio/wanna_be.mp3', image = './assets/images/glo.png' },
+    -- { name = 'Thought',  artist = 'Various', song = './assets/audio/thought.mp3',  image = './assets/images/est.jpg' },
+    -- { name = 'Fam',      artist = 'Various', song = './assets/audio/fam.mp3',      image = './assets/images/fam.jpg' },
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -130,10 +130,10 @@ Config.Stats = {
 --   'gift' | 'gamepad' | 'crown' | 'zap' | 'heart' | 'map'
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Features = {
-    enabled    = true,
+    enabled    = false,
     intervalMs = 6500,
     items = {
-        { icon = 'car',       title = '200+ Custom Vehicles', subtitle = 'Street machines to supercars', description = 'Drive exclusive rides built just for NEX.' },
+        { icon = 'car',       title = '200+ Custom Vehicles', subtitle = 'Test Supercars', description = 'Drive exclusive rides built just for NEX.' },
         { icon = 'home',      title = 'Real Estate',          subtitle = 'Buy, sell, decorate',          description = 'Own apartments, mansions and businesses across the city.' },
         { icon = 'briefcase', title = '40+ Careers',          subtitle = 'Jobs & businesses',            description = 'Mechanic, surgeon, racer, CEO — pick your hustle.' },
         { icon = 'shield',    title = 'Active Staff',         subtitle = 'Support 24/7',                 description = 'Real humans on call to keep the city running smooth.' },
