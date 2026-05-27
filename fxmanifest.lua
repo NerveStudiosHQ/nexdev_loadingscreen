@@ -19,6 +19,7 @@ files {
     'html/index.html',
     'html/main.js',
     'html/main.css',
+    'html/config.js',          -- snapshot of lua/config.lua, written at resource start
     'html/assets/**/*',
 }
 

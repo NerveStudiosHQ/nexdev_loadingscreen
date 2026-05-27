@@ -1,36 +1,86 @@
-import { useEffect, useState } from 'react';
-import {
-    defaultServer,
-    defaultTheme,
-    defaultLinks,
-    defaultStrings,
-    defaultAssets,
-    defaultUI,
-    defaultTips,
-    defaultSongs,
-    defaultStats,
-    defaultFeatures,
-} from '../config.js';
+import { useEffect, useRef, useState } from 'react';
 
-// Single source of truth for everything the loading screen needs. Receives
-// the `nex:config` message from client.lua and merges each section over the
-// defaults, so any missing key just falls back gracefully.
+// `window.__nexConfig` is injected by html/config.js — a snapshot of
+// lua/config.lua written by server.lua at every resource start, loaded by
+// index.html BEFORE the React bundle. So when this module first evaluates,
+// every config value is already in memory. That's how the loading screen
+// paints the full UI on its very first frame instead of waiting for
+// client.lua's pushConfig() (which can't fire until the resource is past
+// the asset-download phase, sometimes many seconds in).
+const BOOT = (typeof window !== 'undefined' && window.__nexConfig) || null;
+
+// Shallow merge that returns the previous reference when nothing actually
+// changed. Lets React.memo skip re-renders for the LoadingScreen subtree
+// when client.lua re-pushes the same nex:config 120 times during boot.
+function shallowMerge(prev, incoming) {
+    if (!incoming) return prev;
+    let changed = false;
+    for (const k in incoming) {
+        if (prev[k] !== incoming[k]) { changed = true; break; }
+    }
+    return changed ? { ...prev, ...incoming } : prev;
+}
+function arrayEqual(a, b) {
+    if (a === b) return true;
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+        if (a[i] === b[i]) continue;
+        // Lua's redundant re-pushes serialize fresh objects with identical
+        // data each time. Compare one level deep so we treat structurally
+        // equal entries as the same — otherwise songs[]/tips[]/features
+        // would churn references on every push, busting React.memo on
+        // LoadingScreen and indirectly forcing the audio + video to restart.
+        if (typeof a[i] !== 'object' || typeof b[i] !== 'object' || !a[i] || !b[i]) return false;
+        const ak = Object.keys(a[i]);
+        const bk = Object.keys(b[i]);
+        if (ak.length !== bk.length) return false;
+        for (const k of ak) if (a[i][k] !== b[i][k]) return false;
+    }
+    return true;
+}
+
+// Single source of truth for everything the loading screen needs.
+//
+// lua/config.lua is authoritative — there are NO JavaScript defaults. The
+// React app starts with the BOOT snapshot from window.__nexConfig (also
+// sourced from lua/config.lua) and then accepts live overrides via the
+// `nex:config` message from client.lua.
 //
 // Also applies Config.Theme as CSS custom properties on <html> so every
 // gradient / glow in the UI re-skins live when the theme changes.
 export function useFivemBridge() {
     const [progress, setProgress] = useState(0);
-    const [server, setServer]     = useState(defaultServer);
-    const [theme, setTheme]       = useState(defaultTheme);
-    const [links, setLinks]       = useState(defaultLinks);
-    const [strings, setStrings]   = useState(defaultStrings);
-    const [assets, setAssets]     = useState(defaultAssets);
-    const [ui, setUI]             = useState(defaultUI);
-    const [tips, setTips]         = useState(defaultTips);
-    const [songs, setSongs]       = useState(defaultSongs);
-    const [stats, setStats]       = useState(defaultStats);
-    const [features, setFeatures] = useState(defaultFeatures);
+    const [server, setServer]     = useState(() => BOOT?.server   || {});
+    const [theme, setTheme]       = useState(() => BOOT?.theme    || {});
+    const [links, setLinks]       = useState(() => Array.isArray(BOOT?.links) ? BOOT.links : []);
+    const [strings, setStrings]   = useState(() => BOOT?.strings  || {});
+    const [assets, setAssets]     = useState(() => BOOT?.assets   || {});
+    const [ui, setUI]             = useState(() => BOOT?.ui       || {});
+    const [tips, setTips]         = useState(() => Array.isArray(BOOT?.tips)  ? BOOT.tips  : []);
+    const [songs, setSongs]       = useState(() => Array.isArray(BOOT?.songs) ? BOOT.songs : []);
+    const [stats, setStats]       = useState(() => BOOT?.stats    || {});
+    const [features, setFeatures] = useState(() => BOOT?.features || {});
     const [ready, setReady]       = useState(false);
+    // Already loaded if window.__nexConfig was present at bundle start.
+    // Otherwise (very first server boot before server.lua has written the
+    // snapshot file, or dev-mode with no FiveM) wait for the Lua push.
+    const [configLoaded, setConfigLoaded] = useState(BOOT !== null);
+
+    // Throttle high-frequency progress events. Without this, FiveM's
+    // initFunctionInvoking + performMapLoadFunction can fire hundreds of
+    // times per second during init/map load, and each setProgress triggers
+    // a React re-render. Coalescing to one update per animation frame
+    // keeps the progress bar smooth without burning CEF on reconcile.
+    const pendingProgress = useRef(null);
+    const queueProgress = (v) => {
+        if (pendingProgress.current !== null) { pendingProgress.current = v; return; }
+        pendingProgress.current = v;
+        requestAnimationFrame(() => {
+            const next = pendingProgress.current;
+            pendingProgress.current = null;
+            setProgress(next);
+        });
+    };
 
     useEffect(() => {
         let total = 0;
@@ -44,7 +94,7 @@ export function useFivemBridge() {
                     total = data.count || 0;
                     break;
                 case 'initFunctionInvoking':
-                    if (total > 0) setProgress(Math.min(0.45, (data.idx / total) * 0.45));
+                    if (total > 0) queueProgress(Math.min(0.45, (data.idx / total) * 0.45));
                     break;
                 case 'startDataFileEntries':
                     mapTotal = data.count || 0;
@@ -53,29 +103,34 @@ export function useFivemBridge() {
                 case 'performMapLoadFunction':
                     mapCount += 1;
                     if (mapTotal > 0) {
-                        setProgress(0.45 + Math.min(0.5, (mapCount / mapTotal) * 0.5));
+                        queueProgress(0.45 + Math.min(0.5, (mapCount / mapTotal) * 0.5));
                     }
                     break;
                 case 'loadProgress':
-                    if (typeof data.loadFraction === 'number') setProgress(data.loadFraction);
+                    if (typeof data.loadFraction === 'number') queueProgress(data.loadFraction);
                     break;
                 case 'nex:config':
-                    if (data.server)  setServer((s) => ({ ...s, ...data.server }));
-                    if (data.theme)   setTheme((t) => ({ ...t, ...data.theme }));
-                    if (Array.isArray(data.links) && data.links.length) setLinks(data.links);
-                    if (data.strings) setStrings((s) => ({ ...s, ...data.strings }));
-                    if (data.assets)  setAssets((a) => ({ ...a, ...data.assets }));
-                    if (data.ui)      setUI((u) => ({ ...u, ...data.ui }));
-                    if (Array.isArray(data.tips)  && data.tips.length)  setTips(data.tips);
-                    if (Array.isArray(data.songs) && data.songs.length) setSongs(data.songs);
-                    if (data.stats)    setStats((s) => ({ ...s, ...data.stats }));
-                    if (data.features) setFeatures((f) => ({ ...f, ...data.features }));
+                    // Every callback uses shallowMerge so when the data is
+                    // unchanged (e.g. client.lua keeps re-pushing the same
+                    // snapshot during its early-boot loop), setState is a
+                    // no-op and the memoized LoadingScreen doesn't re-render.
+                    if (data.server)   setServer((s)   => shallowMerge(s, data.server));
+                    if (data.theme)    setTheme((t)    => shallowMerge(t, data.theme));
+                    if (Array.isArray(data.links))   setLinks((l)   => arrayEqual(l, data.links) ? l : data.links);
+                    if (data.strings)  setStrings((s)  => shallowMerge(s, data.strings));
+                    if (data.assets)   setAssets((a)   => shallowMerge(a, data.assets));
+                    if (data.ui)       setUI((u)       => shallowMerge(u, data.ui));
+                    if (Array.isArray(data.tips))    setTips((t)    => arrayEqual(t, data.tips)  ? t : data.tips);
+                    if (Array.isArray(data.songs))   setSongs((s)   => arrayEqual(s, data.songs) ? s : data.songs);
+                    if (data.stats)    setStats((s)    => shallowMerge(s, data.stats));
+                    if (data.features) setFeatures((f) => shallowMerge(f, data.features));
+                    setConfigLoaded(true);
                     break;
                 case 'nex:stats':
                     // Live data pushed from server.lua — player count, max
                     // players, uptime in seconds. Merges over the static
                     // placeholder values from Config.Stats.
-                    if (data.stats) setStats((s) => ({ ...s, ...data.stats, live: true }));
+                    if (data.stats) setStats((s) => shallowMerge(s, { ...data.stats, live: true }));
                     break;
                 case 'nex:ready':
                     setProgress(1);
@@ -88,22 +143,24 @@ export function useFivemBridge() {
 
         window.addEventListener('message', onMessage);
         return () => window.removeEventListener('message', onMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // Apply theme colors as CSS custom properties so every gradient/glow in
     // the UI re-skins the moment Lua sends a new palette.
     useEffect(() => {
+        if (!theme) return;
         const r = document.documentElement.style;
-        r.setProperty('--brand-primary',   theme.primary);
-        r.setProperty('--brand-secondary', theme.secondary);
-        r.setProperty('--brand-tertiary',  theme.tertiary);
-        r.setProperty('--brand-text',      theme.text);
-        r.setProperty('--brand-glow',      theme.glow);
-        r.setProperty('--brand-card-tint', theme.cardTint);
-        r.setProperty('--brand-card-deep', theme.cardDeep);
+        if (theme.primary)   r.setProperty('--brand-primary',   theme.primary);
+        if (theme.secondary) r.setProperty('--brand-secondary', theme.secondary);
+        if (theme.tertiary)  r.setProperty('--brand-tertiary',  theme.tertiary);
+        if (theme.text)      r.setProperty('--brand-text',      theme.text);
+        if (theme.glow)      r.setProperty('--brand-glow',      theme.glow);
+        if (theme.cardTint)  r.setProperty('--brand-card-tint', theme.cardTint);
+        if (theme.cardDeep)  r.setProperty('--brand-card-deep', theme.cardDeep);
     }, [theme]);
 
-    return { progress, server, theme, links, strings, assets, ui, tips, songs, stats, features, ready };
+    return { progress, server, theme, links, strings, assets, ui, tips, songs, stats, features, ready, configLoaded };
 }
 
 export function openLink(url) {

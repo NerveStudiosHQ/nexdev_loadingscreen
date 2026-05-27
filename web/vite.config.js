@@ -18,21 +18,31 @@ export default defineConfig(({ command }) => ({
             global: true,
             apply: 'build',
             options: {
+                // IMPORTANT: keep this profile conservative.
+                //
+                // `transformObjectKeys` and `splitStrings` both rewrite the
+                // way property names are read at runtime, which silently
+                // breaks the JSON payloads that client.lua spreads onto
+                // React state (Config.UI toggles, Config.Stats fields,
+                // Config.Features, etc.). When those transforms are on, the
+                // bundle even crashes on initial mount inside CEF/JSDOM with
+                // "t[...] is not a function" from React's reconciler.
+                //
+                // We keep identifier renaming + a base64 string array so the
+                // bundle still looks obfuscated, but never touch property
+                // keys or split string literals.
                 compact: true,
-                controlFlowFlattening: true,
-                controlFlowFlatteningThreshold: 0.6,
-                deadCodeInjection: true,
-                deadCodeInjectionThreshold: 0.2,
+                controlFlowFlattening: false,
+                deadCodeInjection: false,
                 identifierNamesGenerator: 'hexadecimal',
                 renameGlobals: false,
                 selfDefending: false,
                 stringArray: true,
                 stringArrayEncoding: ['base64'],
-                stringArrayThreshold: 0.75,
-                splitStrings: true,
-                splitStringsChunkLength: 8,
-                transformObjectKeys: true,
-                numbersToExpressions: true,
+                stringArrayThreshold: 0.6,
+                splitStrings: false,
+                transformObjectKeys: false,
+                numbersToExpressions: false,
                 simplify: true,
                 target: 'browser',
             },

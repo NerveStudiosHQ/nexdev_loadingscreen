@@ -36,13 +36,20 @@ local function pushConfig()
     })
 end
 
--- Re-broadcast config every tick during early load so the React app picks it
--- up regardless of which mounts first.
+-- Belt-and-braces config push for the rare edge case where the NUI loaded
+-- BEFORE server.lua wrote html/config.js (very first server boot on a fresh
+-- install). In the normal path, window.__nexConfig is already populated
+-- from the snapshot file by the time React mounts, so these pushes are
+-- merged-and-discarded by the React side's shallowMerge.
+--
+-- Keeping the cadence low (10x at 500 ms = 5 s) avoids hammering CEF with
+-- redundant state updates that would otherwise re-render the loading
+-- screen subtree hundreds of times during boot.
 CreateThread(function()
-    for _ = 1, 30 do
+    for _ = 1, 10 do
         if shutdown then return end
         pushConfig()
-        Wait(250)
+        Wait(500)
     end
 end)
 

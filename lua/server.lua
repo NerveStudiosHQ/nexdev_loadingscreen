@@ -3,6 +3,49 @@
 -- connected client so the loading-screen UI shows real data instead of the
 -- placeholder numbers in config.lua.
 
+-- Snapshot lua/config.lua into html/config.js at every resource start.
+--
+-- This is the key to instant-paint: the loadscreen HTML loads inside CEF
+-- BEFORE the client_script Lua side has had a chance to run (asset
+-- download happens in between). Without this snapshot, the React app
+-- would see nothing config-driven until client.lua's pushConfig() finally
+-- fires — which can be many seconds into the loading screen.
+--
+-- index.html includes <script src="./config.js"> BEFORE main.js, so when
+-- main.js evaluates, `window.__nexConfig` is already populated and the
+-- React bridge paints the full UI on its very first render.
+--
+-- Server owners edit lua/config.lua and restart the resource; this snapshot
+-- regenerates automatically. No build step, no rebuilt bundle.
+local function writeConfigSnapshot()
+    local payload = {
+        server       = Config.Server,
+        theme        = Config.Theme,
+        links        = Config.Links,
+        strings      = Config.Strings,
+        assets       = Config.Assets,
+        songs        = Config.Songs,
+        tips         = Config.Tips,
+        stats        = Config.Stats,
+        features     = Config.Features,
+        ui           = Config.UI,
+        requireClick = Config.RequireClick,
+    }
+    local body =
+        '// AUTO-GENERATED at resource start from lua/config.lua. Do not edit.\n'
+        .. 'window.__nexConfig = ' .. json.encode(payload) .. ';\n'
+    SaveResourceFile(GetCurrentResourceName(), 'html/config.js', body, -1)
+end
+
+AddEventHandler('onResourceStart', function(resource)
+    if resource == GetCurrentResourceName() then
+        writeConfigSnapshot()
+    end
+end)
+-- Also write on script load so the very first start after a fresh server
+-- boot has the snapshot ready before onResourceStart fires for late joiners.
+writeConfigSnapshot()
+
 local startTime = os.time()
 
 local function collectStats()

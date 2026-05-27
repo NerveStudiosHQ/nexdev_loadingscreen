@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useFivemBridge } from './hooks/useFivemBridge.js';
 import { useAudioPlayer } from './hooks/useAudioPlayer.js';
 import VideoBackground from './components/VideoBackground.jsx';
@@ -14,16 +15,55 @@ import BrandLogo from './components/BrandLogo.jsx';
 
 export default function App() {
     const {
-        progress, server, links, strings, assets,
-        ui, tips, songs, stats, features, ready,
+        progress, ready, configLoaded,
+        server, theme, links, strings, assets,
+        ui, tips, songs, stats, features,
     } = useFivemBridge();
+
+    return (
+        <div className="relative h-full w-full overflow-hidden">
+            {/* LoadingScreen is memoized — it only re-renders when its
+                config-driven props actually change (i.e. when lua/config.lua
+                pushes new data). High-frequency events like loadProgress
+                update `progress` in App without touching this subtree, so
+                we don't blow ~50 framer-motion components through reconcile
+                hundreds of times per second during asset download. */}
+            {configLoaded && (
+                <LoadingScreen
+                    server={server}
+                    theme={theme}
+                    links={links}
+                    strings={strings}
+                    assets={assets}
+                    ui={ui}
+                    tips={tips}
+                    songs={songs}
+                    stats={stats}
+                    features={features}
+                />
+            )}
+
+            {/* Progress bar lives in App, NOT LoadingScreen, so the constant
+                stream of loadProgress events only re-renders the bar itself. */}
+            <div className="absolute inset-x-0 bottom-0 z-20">
+                <ProgressBar progress={progress} />
+            </div>
+
+            <EnterServer ready={ready} label={strings?.enterButton || ''} />
+        </div>
+    );
+}
+
+const LoadingScreen = memo(function LoadingScreen({
+    server, links, strings, assets, ui, tips, songs, stats, features,
+}) {
     const player = useAudioPlayer(songs, {
         autoplay: ui.autoplayMusic,
         initialVolume: ui.initialVolume,
     });
 
     return (
-        <div className="relative h-full w-full overflow-hidden">
+        <>
             <VideoBackground src={player.track?.video} />
             {ui.showParticles && <ParticleField count={28} />}
 
@@ -45,9 +85,6 @@ export default function App() {
                 )}
             </header>
 
-            {/* Center stack — ServerHeader and FeatureCarousel share this
-                column so enabling both stacks them vertically with a gap
-                instead of overlapping in the middle of the screen. */}
             <main className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-full flex-col items-center justify-center gap-10 px-10 pb-64 pt-32">
                 <ServerHeader server={server} logo={assets.serverLogo} ui={ui} />
                 {ui.showFeatures && features?.enabled && (
@@ -55,8 +92,8 @@ export default function App() {
                 )}
             </main>
 
-            <div className="absolute inset-x-0 bottom-0 z-20">
-                <div className="grid grid-cols-3 items-end gap-8 px-10 pb-10">
+            <div className="absolute inset-x-0 bottom-10 z-10">
+                <div className="grid grid-cols-3 items-end gap-8 px-10">
                     <div className="flex justify-start">
                         {ui.showSocialLinks && <SocialLinks links={links} />}
                     </div>
@@ -77,10 +114,7 @@ export default function App() {
                         )}
                     </div>
                 </div>
-                <ProgressBar progress={progress} />
             </div>
-
-            <EnterServer ready={ready} label={strings.enterButton} />
-        </div>
+        </>
     );
-}
+});
