@@ -4,12 +4,7 @@ export default function ProgressBar({ progress }) {
     const pct = Math.round(progress * 100);
     return (
         <div>
-            <div className="flex items-center justify-between gap-6 px-10 pb-4">
-                <img
-                    src="./assets/loading.png"
-                    alt="Downloading assets"
-                    className="h-14 w-auto animate-float opacity-95"
-                />
+            <div className="flex items-center justify-end gap-6 px-10 pb-4">
                 <p className="text-stroke text-6xl font-black tabular-nums leading-none text-white">
                     {pct}<span className="text-3xl font-bold text-white/65">%</span>
                 </p>
