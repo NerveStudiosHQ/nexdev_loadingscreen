@@ -44,8 +44,10 @@ export default function App() {
             )}
 
             {/* Progress bar lives in App, NOT LoadingScreen, so the constant
-                stream of loadProgress events only re-renders the bar itself. */}
-            <div className="absolute inset-x-0 bottom-0 z-20">
+                stream of loadProgress events only re-renders the bar itself.
+                `pointer-events-none` so the bar's hit area doesn't swallow
+                clicks on the bottom-row social links sitting underneath it. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
                 <ProgressBar progress={progress} />
             </div>
 
