@@ -6,7 +6,14 @@
 -- stats poll, periodic broadcasts) stop the instant the loading screen is
 -- shut down. Otherwise SendLoadingScreenMessage logs a "called while the
 -- loading screen was shut down" warning in F8.
-local shutdown = false
+--
+-- Seed it from the live session state. If this script (re)starts while the
+-- player is already in the session — the normal "edit config.lua, restart the
+-- resource" workflow on a live server — the loading screen is already gone and
+-- playerSpawned will NEVER fire again, so nothing below would ever flip this
+-- flag. Starting "already shut down" stops the replay loops and the 5s stats
+-- broadcast from spamming SendLoadingScreenMessage into a dead loading screen.
+local shutdown = NetworkIsSessionStarted()
 
 local function sendUI(payload)
     if shutdown then return end
