@@ -11,3 +11,4 @@ html/.vite/
 .DS_Store
 .vscode/
 .idea/
+html/config.js
