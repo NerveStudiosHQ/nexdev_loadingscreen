@@ -1,6 +1,6 @@
 import { Clock, Users, Timer } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Live wall-clock that ticks once per second.
 function useNow() {
@@ -16,26 +16,46 @@ function formatClock(d) {
     return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-// Renders server.lua's `uptimeSeconds` into a "Nd Nh / Nh Nm" string. We tick
-// the local timestamp every second so the minute counter ticks up between
-// server broadcasts (which only happen every 5s).
-function useUptime(serverSeconds) {
-    const [base] = useState(() => ({ at: Date.now(), value: serverSeconds || 0 }));
+// Resolves a live server uptime in seconds, ticking once per second so the
+// counter advances smoothly between the server's 5s broadcasts.
+//
+// Two sources, in priority order:
+//   1) `uptimeSeconds` — the authoritative value server.lua sends over net
+//      events. Skew-free (it's the server's own clock). We anchor it to a
+//      local timestamp and count up from there.
+//   2) `serverStartEpoch` — the absolute unix start time baked into the
+//      config.js snapshot. ALWAYS present on the very first frame (no net
+//      session required) and CONSTANT, so it stays correct even if the
+//      snapshot a connecting client receives is stale/cached. We derive
+//      uptime as `now - serverStartEpoch` from the player's own clock.
+//
+// So uptime is correct immediately from (2) during the resource-download
+// phase of the loading screen, then transparently upgrades to the skew-free
+// (1) the moment the first net event lands. Returns null when neither source
+// is available yet (genuine first-ever boot before any snapshot exists).
+function useUptime(uptimeSeconds, serverStartEpoch) {
+    // Anchored baseline from the last authoritative net-event value.
+    const base = useRef({ at: Date.now(), value: null });
     const [, setTick] = useState(0);
 
-    // Reset the local baseline whenever the server sends a fresh value.
     useEffect(() => {
-        base.at = Date.now();
-        base.value = serverSeconds || 0;
-    }, [serverSeconds, base]);
+        if (typeof uptimeSeconds === 'number') {
+            base.current = { at: Date.now(), value: uptimeSeconds };
+        }
+    }, [uptimeSeconds]);
 
     useEffect(() => {
         const id = setInterval(() => setTick((t) => t + 1), 1000);
         return () => clearInterval(id);
     }, []);
 
-    const elapsed = base.value + Math.floor((Date.now() - base.at) / 1000);
-    return elapsed;
+    if (base.current.value !== null) {
+        return base.current.value + Math.floor((Date.now() - base.current.at) / 1000);
+    }
+    if (typeof serverStartEpoch === 'number') {
+        return Math.floor(Date.now() / 1000) - serverStartEpoch;
+    }
+    return null;
 }
 
 function formatUptime(totalSeconds) {
@@ -68,7 +88,7 @@ function StatRow({ icon: Icon, label, value }) {
 
 export default function ServerStats({ stats }) {
     const now = useNow();
-    const uptime = useUptime(stats?.uptimeSeconds);
+    const uptime = useUptime(stats?.uptimeSeconds, stats?.serverStartEpoch);
 
     if (!stats || stats.enabled === false) return null;
 
@@ -101,7 +121,10 @@ export default function ServerStats({ stats }) {
                 <StatRow
                     icon={Timer}
                     label="Server Uptime"
-                    value={stats.live ? formatUptime(uptime) : '—'}
+                    // formatUptime returns '—' for null/negative, so this shows
+                    // the real uptime as soon as serverStartEpoch is known (the
+                    // very first frame) without waiting for a net broadcast.
+                    value={formatUptime(uptime)}
                 />
             )}
 
