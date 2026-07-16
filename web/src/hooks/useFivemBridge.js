@@ -60,6 +60,11 @@ export function useFivemBridge() {
     const [songs, setSongs]       = useState(() => Array.isArray(BOOT?.songs) ? BOOT.songs : []);
     const [stats, setStats]       = useState(() => BOOT?.stats    || {});
     const [features, setFeatures] = useState(() => BOOT?.features || {});
+    // Merged locale table (locales/<Config.Locale>.json over en.json) built
+    // by lua/locale.lua. Null until a payload carries it (e.g. a stale
+    // cached config.js from a pre-locale build) — i18n.js falls back to its
+    // embedded English defaults in that case.
+    const [locale, setLocale]     = useState(() => BOOT?.locale   || null);
     const [ready, setReady]       = useState(false);
     // Already loaded if window.__nexConfig was present at bundle start.
     // Otherwise (very first server boot before server.lua has written the
@@ -124,6 +129,13 @@ export function useFivemBridge() {
                     if (Array.isArray(data.songs))   setSongs((s)   => arrayEqual(s, data.songs) ? s : data.songs);
                     if (data.stats)    setStats((s)    => shallowMerge(s, data.stats));
                     if (data.features) setFeatures((f) => shallowMerge(f, data.features));
+                    // Locale is static for the life of a resource run (changing
+                    // Config.Locale requires a restart, which spawns a fresh
+                    // loading screen), so set it once and keep the reference
+                    // stable — client.lua's redundant re-pushes would otherwise
+                    // serialize a fresh deep object every 500ms and bust the
+                    // memoized LoadingScreen subtree.
+                    if (data.locale)   setLocale((l)    => l || data.locale);
                     setConfigLoaded(true);
                     break;
                 case 'nex:stats':
@@ -160,7 +172,7 @@ export function useFivemBridge() {
         if (theme.cardDeep)  r.setProperty('--brand-card-deep', theme.cardDeep);
     }, [theme]);
 
-    return { progress, server, theme, links, strings, assets, ui, tips, songs, stats, features, ready, configLoaded };
+    return { progress, server, theme, links, strings, assets, ui, tips, songs, stats, features, locale, ready, configLoaded };
 }
 
 export function openLink(url) {

@@ -5,11 +5,25 @@
 Config = {}
 
 -- ─────────────────────────────────────────────────────────────────────────────
+--  Language
+--
+--  Every player-visible string on the loading screen — headings, stats labels,
+--  button text, tips, feature-card copy — lives in locales/<Locale>.json.
+--  To add a language: copy locales/en.json to e.g. locales/de.json, translate
+--  the values (keep the keys), and set Config.Locale = 'de'. Unknown or
+--  invalid locales fall back to English. es.json ships out of the box.
+-- ─────────────────────────────────────────────────────────────────────────────
+Config.Locale = 'en'
+
+-- ─────────────────────────────────────────────────────────────────────────────
 --  Server identity
+--
+--  The tagline shown under the server name lives in the locale file
+--  (`server.tagline`). Set `tagline = '...'` here to override it for every
+--  language.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Server = {
     name    = 'NEX RP',
-    tagline = 'Where the city never sleeps.',
     version = '1.0.0',
 }
 
@@ -33,26 +47,21 @@ Config.Theme = {
 -- ─────────────────────────────────────────────────────────────────────────────
 --  Social links / redirects shown bottom-left
 --
---  `enabled = false` hides a row. `label` is the visible button text — rename
---  it to anything (e.g. 'Join the Discord', 'Forums', 'Rules').
+--  `enabled = false` hides a row. The visible button text comes from the
+--  locale file (`links.<key>` in locales/<Locale>.json) so it translates with
+--  the rest of the UI — add a `label = 'Anything'` field on a row to override
+--  it for every language (e.g. 'Join the Discord', 'Forums', 'Rules').
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Links = {
-    { key = 'discord', icon = 'discord', enabled = true,  label = 'Discord', url = 'https://discord.gg/nexdev' },
-    { key = 'store',   icon = 'store',   enabled = true,  label = 'Store',   url = 'https://nexdevelopment.tebex.io/' },
-    { key = 'website', icon = 'globe',   enabled = true,  label = 'Website', url = 'https://nexdevelopment.xyz' },
+    { key = 'discord', icon = 'discord', enabled = true, url = 'https://discord.gg/nexdev' },
+    { key = 'store',   icon = 'store',   enabled = true, url = 'https://nexdevelopment.tebex.io/' },
+    { key = 'website', icon = 'globe',   enabled = true, url = 'https://nexdevelopment.xyz' },
     -- Add as many extra rows as you like. Available icons:
     -- 'discord' | 'store' | 'globe' | 'twitter' | 'youtube' | 'instagram' | 'github' | 'link'
 }
 
--- ─────────────────────────────────────────────────────────────────────────────
---  Static UI strings — translate / rebrand freely
--- ─────────────────────────────────────────────────────────────────────────────
-Config.Strings = {
-    versionLabel = 'Version',
-    loadingLabel = 'Loading the city…',
-    enterButton  = 'Enter Server',
-    createdBy    = 'Created by',
-}
+-- Static UI strings (version label, "Enter Server" button, "Created by", …)
+-- moved to locales/<Locale>.json under `ui` — edit them there.
 
 -- ─────────────────────────────────────────────────────────────────────────────
 --  Asset paths — relative to html/ (the resource's loaded folder)
@@ -123,7 +132,11 @@ Config.Stats = {
 --  Rotating feature cards (center of screen)
 --
 --  Replace the empty middle with a rotating showcase of your server's
---  features. Each card has an icon, title, subtitle, description.
+--  features. Each card is an icon + a `key`: the visible text (title,
+--  subtitle, description) lives in locales/<Locale>.json under
+--  `features.<key>` so it translates with the rest of the UI. You can still
+--  put `title = '...'`, `subtitle = '...'` and/or `description = '...'`
+--  directly on a row to override the locale for every language.
 --
 --  Available icons:
 --   'car' | 'home' | 'briefcase' | 'users' | 'sparkles' | 'shield' |
@@ -133,26 +146,17 @@ Config.Features = {
     enabled    = false,
     intervalMs = 6500,
     items = {
-        { icon = 'car',       title = '200+ Custom Vehicles', subtitle = 'Test Supercars', description = 'Drive exclusive rides built just for NEX.' },
-        { icon = 'home',      title = 'Real Estate',          subtitle = 'Buy, sell, decorate',          description = 'Own apartments, mansions and businesses across the city.' },
-        { icon = 'briefcase', title = '40+ Careers',          subtitle = 'Jobs & businesses',            description = 'Mechanic, surgeon, racer, CEO — pick your hustle.' },
-        { icon = 'shield',    title = 'Active Staff',         subtitle = 'Support 24/7',                 description = 'Real humans on call to keep the city running smooth.' },
-        { icon = 'sparkles',  title = 'Weekly Events',        subtitle = 'Heists, races, drops',         description = 'New events drop every Friday at 8 PM EST.' },
-        { icon = 'users',     title = 'Active Community',     subtitle = '64+ players nightly',          description = 'Always something happening, day or night.' },
+        { icon = 'car',       key = 'vehicles'   },
+        { icon = 'home',      key = 'realEstate' },
+        { icon = 'briefcase', key = 'careers'    },
+        { icon = 'shield',    key = 'staff'      },
+        { icon = 'sparkles',  key = 'events'     },
+        { icon = 'users',     key = 'community'  },
     },
 }
 
--- ─────────────────────────────────────────────────────────────────────────────
---  Tips that rotate at the bottom
--- ─────────────────────────────────────────────────────────────────────────────
-Config.Tips = {
-    'Press F1 in-game to open the player menu.',
-    'Join the Discord for giveaways and event announcements.',
-    'Need help? Open a ticket in the #support channel.',
-    'Looking for a job? Visit the job center downtown.',
-    'Report bugs in #bug-reports — screenshots help us a ton.',
-    'Custom vehicles and clothing drop every Friday.',
-}
+-- The rotating tips shown at the bottom moved to locales/<Locale>.json under
+-- `tips` — add / remove / translate them there.
 
 -- ─────────────────────────────────────────────────────────────────────────────
 --  UI toggles & behavior

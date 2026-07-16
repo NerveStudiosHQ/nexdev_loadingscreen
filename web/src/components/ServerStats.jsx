@@ -58,14 +58,17 @@ function useUptime(uptimeSeconds, serverStartEpoch) {
     return null;
 }
 
-function formatUptime(totalSeconds) {
+function formatUptime(totalSeconds, t) {
     if (!totalSeconds || totalSeconds < 0) return '—';
     const d = Math.floor(totalSeconds / 86400);
     const h = Math.floor((totalSeconds % 86400) / 3600);
     const m = Math.floor((totalSeconds % 3600) / 60);
-    if (d > 0) return `${d}d ${h}h`;
-    if (h > 0) return `${h}h ${m}m`;
-    return `${m}m`;
+    const ds = t('stats.dayShort');
+    const hs = t('stats.hourShort');
+    const ms = t('stats.minuteShort');
+    if (d > 0) return `${d}${ds} ${h}${hs}`;
+    if (h > 0) return `${h}${hs} ${m}${ms}`;
+    return `${m}${ms}`;
 }
 
 function StatRow({ icon: Icon, label, value }) {
@@ -86,7 +89,7 @@ function StatRow({ icon: Icon, label, value }) {
     );
 }
 
-export default function ServerStats({ stats }) {
+export default function ServerStats({ stats, t }) {
     const now = useNow();
     const uptime = useUptime(stats?.uptimeSeconds, stats?.serverStartEpoch);
 
@@ -102,7 +105,7 @@ export default function ServerStats({ stats }) {
             {stats.showPlayerCount && (
                 <StatRow
                     icon={Users}
-                    label="Players Online"
+                    label={t('stats.playersOnline')}
                     value={
                         stats.live
                             ? `${stats.playerCount} / ${stats.maxPlayers}`
@@ -113,24 +116,24 @@ export default function ServerStats({ stats }) {
             {stats.showClock && (
                 <StatRow
                     icon={Clock}
-                    label={`Your Time${stats.timezone ? ` · ${stats.timezone}` : ''}`}
+                    label={`${t('stats.yourTime')}${stats.timezone ? ` · ${stats.timezone}` : ''}`}
                     value={formatClock(now)}
                 />
             )}
             {stats.showUptime && (
                 <StatRow
                     icon={Timer}
-                    label="Server Uptime"
+                    label={t('stats.serverUptime')}
                     // formatUptime returns '—' for null/negative, so this shows
                     // the real uptime as soon as serverStartEpoch is known (the
                     // very first frame) without waiting for a net broadcast.
-                    value={formatUptime(uptime)}
+                    value={formatUptime(uptime, t)}
                 />
             )}
 
             {!stats.live && (
                 <p className="-mt-1 text-[9px] font-bold uppercase tracking-[0.3em] text-white/40">
-                    waiting for server…
+                    {t('stats.waitingForServer')}
                 </p>
             )}
         </motion.div>

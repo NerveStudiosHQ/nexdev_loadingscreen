@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { formatTime } from '../hooks/useAudioPlayer.js';
 import AudioVisualizer from './AudioVisualizer.jsx';
 
-export default function MusicPlayer({ player, showVisualizer = true }) {
+export default function MusicPlayer({ player, showVisualizer = true, t }) {
     const { track, isPlaying, currentTime, duration, volume, progress, toggle, next, prev, setVolume } = player;
     if (!track) return null;
 
@@ -53,21 +53,21 @@ export default function MusicPlayer({ player, showVisualizer = true }) {
                     <button
                         onClick={prev}
                         className="rounded-lg p-2 text-white/85 transition hover:bg-white/10 hover:text-white"
-                        aria-label="Previous"
+                        aria-label={t('player.previous')}
                     >
                         <SkipBack size={18} />
                     </button>
                     <button
                         onClick={toggle}
                         className="brand-gradient brand-shadow rounded-full p-3 text-white transition hover:scale-105"
-                        aria-label={isPlaying ? 'Pause' : 'Play'}
+                        aria-label={isPlaying ? t('player.pause') : t('player.play')}
                     >
                         {isPlaying ? <Pause size={18} /> : <Play size={18} />}
                     </button>
                     <button
                         onClick={next}
                         className="rounded-lg p-2 text-white/85 transition hover:bg-white/10 hover:text-white"
-                        aria-label="Next"
+                        aria-label={t('player.next')}
                     >
                         <SkipForward size={18} />
                     </button>

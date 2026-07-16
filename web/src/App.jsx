@@ -1,6 +1,7 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import { useFivemBridge } from './hooks/useFivemBridge.js';
 import { useAudioPlayer } from './hooks/useAudioPlayer.js';
+import { makeT } from './i18n.js';
 import VideoBackground from './components/VideoBackground.jsx';
 import ParticleField from './components/ParticleField.jsx';
 import ServerHeader from './components/ServerHeader.jsx';
@@ -17,8 +18,13 @@ export default function App() {
     const {
         progress, ready, configLoaded,
         server, theme, links, strings, assets,
-        ui, tips, songs, stats, features,
+        ui, tips, songs, stats, features, locale,
     } = useFivemBridge();
+
+    // Translate helper bound to the locale table shipped from Lua. `locale`
+    // is set at most once per boot, so `t` keeps a stable identity and never
+    // busts the memoized LoadingScreen subtree.
+    const t = useMemo(() => makeT(locale), [locale]);
 
     return (
         <div className="relative h-full w-full overflow-hidden">
@@ -40,6 +46,7 @@ export default function App() {
                     songs={songs}
                     stats={stats}
                     features={features}
+                    t={t}
                 />
             )}
 
@@ -51,13 +58,13 @@ export default function App() {
                 <ProgressBar progress={progress} />
             </div>
 
-            <EnterServer ready={ready} label={strings?.enterButton || ''} />
+            <EnterServer ready={ready} label={strings?.enterButton || t('ui.enterButton')} />
         </div>
     );
 }
 
 const LoadingScreen = memo(function LoadingScreen({
-    server, links, strings, assets, ui, tips, songs, stats, features,
+    server, links, strings, assets, ui, tips, songs, stats, features, t,
 }) {
     const player = useAudioPlayer(songs, {
         autoplay: ui.autoplayMusic,
@@ -71,14 +78,14 @@ const LoadingScreen = memo(function LoadingScreen({
 
             <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-10 pt-8">
                 {ui.showStats && stats?.enabled ? (
-                    <ServerStats stats={stats} />
+                    <ServerStats stats={stats} t={t} />
                 ) : (
                     <div />
                 )}
                 {ui.showVersion && (
                     <div className="text-right">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-white/80">
-                            {strings.versionLabel}
+                            {strings.versionLabel || t('ui.versionLabel')}
                         </p>
                         <p className="text-sm font-bold tabular-nums text-white">
                             v{server.version}
@@ -104,6 +111,7 @@ const LoadingScreen = memo(function LoadingScreen({
                             <MusicPlayer
                                 player={player}
                                 showVisualizer={ui.showVisualizer}
+                                t={t}
                             />
                         )}
                         {ui.showTips && (
@@ -112,7 +120,7 @@ const LoadingScreen = memo(function LoadingScreen({
                     </div>
                     <div className="flex justify-end">
                         {ui.showBrandLogo && (
-                            <BrandLogo createdByLabel={strings.createdBy} />
+                            <BrandLogo createdByLabel={strings.createdBy || t('ui.createdBy')} />
                         )}
                     </div>
                 </div>

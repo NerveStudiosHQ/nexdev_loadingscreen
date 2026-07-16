@@ -27,20 +27,12 @@ local function shutdownLoadingScreen()
 end
 
 local function pushConfig()
-    sendUI({
-        eventName    = 'nex:config',
-        server       = Config.Server,
-        theme        = Config.Theme,
-        links        = Config.Links,
-        strings      = Config.Strings,
-        assets       = Config.Assets,
-        songs        = Config.Songs,
-        tips         = Config.Tips,
-        stats        = Config.Stats,
-        features     = Config.Features,
-        ui           = Config.UI,
-        requireClick = Config.RequireClick,
-    })
+    -- BuildUIPayload (lua/locale.lua) resolves Config + the active locale
+    -- into the exact shape the React UI expects — same builder server.lua
+    -- uses for the html/config.js snapshot, so the two paths never drift.
+    local payload = BuildUIPayload()
+    payload.eventName = 'nex:config'
+    sendUI(payload)
 end
 
 -- Belt-and-braces config push for the rare edge case where the NUI loaded

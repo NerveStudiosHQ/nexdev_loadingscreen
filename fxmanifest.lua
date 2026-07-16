@@ -16,7 +16,10 @@ server_scripts {
     'lua/version_check.lua',
 }
 
-shared_script 'lua/config.lua'
+shared_scripts {
+    'lua/config.lua',
+    'lua/locale.lua',   -- reads Config.Locale — must load after lua/config.lua
+}
 
 files {
     'html/index.html',
@@ -24,6 +27,7 @@ files {
     'html/main.css',
     'html/config.js',          -- snapshot of lua/config.lua, written at resource start
     'html/assets/**/*',
+    'locales/*.json',
 }
 
 escrow_ignore {

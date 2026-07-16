@@ -5,7 +5,8 @@ import { motion } from 'framer-motion';
 const BRAND_LOGO =
     'https://r2.fivemanage.com/R7IAid9kRm2Lfcw4iVs2o/ZEX-dev-banner-1000x1000-removebg-preview.png';
 
-export default function BrandLogo({ createdByLabel = 'Created by' }) {
+// `createdByLabel` comes from the locale file (ui.createdBy) via App.jsx.
+export default function BrandLogo({ createdByLabel }) {
     return (
         <motion.div
             initial={{ opacity: 0, x: 20 }}

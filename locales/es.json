@@ -1,0 +1,71 @@
+{
+  "server": {
+    "tagline": "Donde la ciudad nunca duerme."
+  },
+  "ui": {
+    "versionLabel": "Versión",
+    "loadingLabel": "Cargando la ciudad…",
+    "enterButton": "Entrar al servidor",
+    "createdBy": "Creado por"
+  },
+  "links": {
+    "discord": "Discord",
+    "store": "Tienda",
+    "website": "Sitio web"
+  },
+  "stats": {
+    "playersOnline": "Jugadores en línea",
+    "yourTime": "Tu hora",
+    "serverUptime": "Tiempo de actividad",
+    "waitingForServer": "esperando al servidor…",
+    "dayShort": "d",
+    "hourShort": "h",
+    "minuteShort": "m"
+  },
+  "player": {
+    "previous": "Anterior",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "next": "Siguiente"
+  },
+  "features": {
+    "vehicles": {
+      "title": "Más de 200 vehículos personalizados",
+      "subtitle": "Prueba superdeportivos",
+      "description": "Conduce vehículos exclusivos creados especialmente para NEX."
+    },
+    "realEstate": {
+      "title": "Bienes raíces",
+      "subtitle": "Compra, vende, decora",
+      "description": "Sé dueño de apartamentos, mansiones y negocios por toda la ciudad."
+    },
+    "careers": {
+      "title": "Más de 40 profesiones",
+      "subtitle": "Trabajos y negocios",
+      "description": "Mecánico, cirujano, corredor, CEO: elige tu camino."
+    },
+    "staff": {
+      "title": "Staff activo",
+      "subtitle": "Soporte 24/7",
+      "description": "Personas reales disponibles para mantener la ciudad funcionando sin problemas."
+    },
+    "events": {
+      "title": "Eventos semanales",
+      "subtitle": "Atracos, carreras, drops",
+      "description": "Nuevos eventos cada viernes a las 8 PM EST."
+    },
+    "community": {
+      "title": "Comunidad activa",
+      "subtitle": "Más de 64 jugadores cada noche",
+      "description": "Siempre está pasando algo, de día o de noche."
+    }
+  },
+  "tips": [
+    "Pulsa F1 dentro del juego para abrir el menú del jugador.",
+    "Únete al Discord para sorteos y anuncios de eventos.",
+    "¿Necesitas ayuda? Abre un ticket en el canal #support.",
+    "¿Buscas trabajo? Visita el centro de empleo en el centro de la ciudad.",
+    "Reporta errores en #bug-reports; las capturas de pantalla nos ayudan muchísimo.",
+    "Vehículos y ropa personalizados cada viernes."
+  ]
+}

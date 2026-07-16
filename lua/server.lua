@@ -48,12 +48,19 @@ end
 -- Server owners edit lua/config.lua and restart the resource; this snapshot
 -- regenerates automatically. No build step, no rebuilt bundle.
 local function writeConfigSnapshot()
+    -- BuildUIPayload (lua/locale.lua) resolves Config + the active locale —
+    -- link labels, feature-card copy, tips, the merged `locale` table — into
+    -- the exact shape the React UI expects. Same builder client.lua uses for
+    -- its nex:config push, so the two paths never drift.
+    local payload = BuildUIPayload()
+
     -- Merge the static Config.Stats (enabled/showClock/timezone/…) with the
     -- live numbers so the snapshot is the same shape the UI already expects.
+    -- (Copy first: payload.stats references Config.Stats directly.)
     local live = collectStats()
     local stats = {}
-    if Config.Stats then
-        for k, v in pairs(Config.Stats) do stats[k] = v end
+    if payload.stats then
+        for k, v in pairs(payload.stats) do stats[k] = v end
     end
     stats.live             = true
     stats.playerCount      = live.playerCount
@@ -65,20 +72,8 @@ local function writeConfigSnapshot()
     -- a fresh uptimeSeconds. playerCount can only be best-effort here (it
     -- varies) — net events correct it once the session is up.
     stats.serverStartEpoch = live.serverStartEpoch
+    payload.stats          = stats
 
-    local payload = {
-        server       = Config.Server,
-        theme        = Config.Theme,
-        links        = Config.Links,
-        strings      = Config.Strings,
-        assets       = Config.Assets,
-        songs        = Config.Songs,
-        tips         = Config.Tips,
-        stats        = stats,
-        features     = Config.Features,
-        ui           = Config.UI,
-        requireClick = Config.RequireClick,
-    }
     local body =
         '// AUTO-GENERATED at resource start from lua/config.lua. Do not edit.\n'
         .. 'window.__nexConfig = ' .. json.encode(payload) .. ';\n'
