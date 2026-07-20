@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>NEX Loading Screen</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            /* Paint the dark gradient on the very first frame, before React
+               (or even main.css) finishes parsing. Without this the user
+               sees a white flash while the bundle is still being downloaded
+               by FiveM's CEF. */
+            html, body, #root {
+                height: 100%;
+                margin: 0;
+                background:
+                    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.10) 0%, transparent 55%),
+                    radial-gradient(ellipse at 80% 70%, rgba(200,200,200,0.08) 0%, transparent 55%),
+                    radial-gradient(ellipse at 50% 50%, rgba(60,60,60,0.25) 0%, transparent 70%),
+                    linear-gradient(135deg, #0a0a0a 0%, #1c1c1c 40%, #050505 100%);
+            }
+        </style>
+        <!-- config.js is written by server.lua on resource start, snapshotting
+             lua/config.lua into `window.__nexConfig`. It MUST load before
+             main.js so the React app can read the config synchronously on
+             its first render. Classic <script> in the head runs before
+             the deferred main.js module, so window.__nexConfig is always
+             present by the time the bundle evaluates. We swallow load
+             failures (first-ever boot before server.lua has written it) —
+             the Lua push fallback still catches up. -->
+        <script src="./config.js" onerror="window.__nexConfig=null"></script>
+      <script type="module" crossorigin src="./main.js"></script>
+      <link rel="stylesheet" crossorigin href="./main.css">
+    </head>
+    <body class="bg-black text-white overflow-hidden">
+        <div id="root"></div>
+    </body>
+</html>
