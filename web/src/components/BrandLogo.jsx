@@ -14,7 +14,7 @@ export default function BrandLogo({ createdByLabel }) {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="flex flex-col items-end gap-1.5"
         >
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/85">
+            <p className="text-xs font-medium text-white/60">
                 {createdByLabel}
             </p>
             <img

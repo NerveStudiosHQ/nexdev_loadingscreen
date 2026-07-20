@@ -34,8 +34,8 @@ export default function MusicPlayer({ player, showVisualizer = true, t }) {
                 )}
 
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-white">{track.name}</p>
-                    <p className="truncate text-xs font-semibold text-white/85">{track.artist}</p>
+                    <p className="truncate text-sm font-semibold text-white">{track.name}</p>
+                    <p className="truncate text-xs font-medium text-white/65">{track.artist}</p>
 
                     <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/15">
                         <div
@@ -43,7 +43,7 @@ export default function MusicPlayer({ player, showVisualizer = true, t }) {
                             style={{ width: `${Math.round(progress * 100)}%` }}
                         />
                     </div>
-                    <div className="mt-1 flex justify-between text-[10px] font-semibold tabular-nums text-white/80">
+                    <div className="mt-1 flex justify-between text-[10px] font-medium tabular-nums text-white/60">
                         <span>{formatTime(currentTime)}</span>
                         <span>{formatTime(duration)}</span>
                     </div>
@@ -59,7 +59,7 @@ export default function MusicPlayer({ player, showVisualizer = true, t }) {
                     </button>
                     <button
                         onClick={toggle}
-                        className="brand-gradient brand-shadow rounded-full p-3 text-white transition hover:scale-105"
+                        className="brand-gradient brand-shadow rounded-full p-3 text-black transition hover:scale-105"
                         aria-label={isPlaying ? t('player.pause') : t('player.play')}
                     >
                         {isPlaying ? <Pause size={18} /> : <Play size={18} />}
@@ -85,7 +85,7 @@ export default function MusicPlayer({ player, showVisualizer = true, t }) {
                     onChange={(e) => setVolume(parseFloat(e.target.value))}
                     className="flex-1"
                 />
-                <span className="w-9 text-right text-[10px] font-semibold tabular-nums text-white/85">
+                <span className="w-9 text-right text-[10px] font-medium tabular-nums text-white/70">
                     {Math.round(volume * 100)}%
                 </span>
             </div>

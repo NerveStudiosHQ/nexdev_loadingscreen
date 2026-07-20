@@ -16,8 +16,8 @@
 
     html, body, #root {
         @apply h-full w-full m-0 p-0 font-display select-none;
-        font-family: 'Inter', system-ui, sans-serif !important;
-        /* Base weight is 500 (medium) — Inter at 400 reads too thin against
+        font-family: 'Exo', system-ui, sans-serif !important;
+        /* Base weight is 500 (medium) — Exo at 400 reads too thin against
            video backgrounds. All readable text inherits this and components
            can bump heavier (600/700/800) but never lighter. */
         font-weight: 500;
@@ -29,7 +29,7 @@
     body {
         background: radial-gradient(circle at top, #1a1a1a 0%, #000000 70%);
     }
-    /* Force Inter on every element so no system stack sneaks in (e.g. via
+    /* Force Exo on every element so no system stack sneaks in (e.g. via
        Tailwind's preflight on <button>, <input>, <code>). */
     *, *::before, *::after {
         font-family: inherit;
@@ -55,8 +55,8 @@
     .glass-strong {
         background: linear-gradient(
             135deg,
-            rgba(18, 8, 32, 0.92) 0%,
-            rgba(8, 4, 16, 0.96) 100%
+            rgba(24, 24, 24, 0.92) 0%,
+            rgba(6, 6, 6, 0.96) 100%
         );
         border: 1px solid rgba(255, 255, 255, 0.10);
         box-shadow:

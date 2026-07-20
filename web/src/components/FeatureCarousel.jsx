@@ -62,13 +62,13 @@ export default function FeatureCarousel({ features }) {
                     >
                         <Icon size={32} strokeWidth={2.5} className="text-black" />
                     </div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.45em] text-white/70">
+                    <p className="text-sm font-semibold text-white/65">
                         {item.subtitle}
                     </p>
-                    <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white text-stroke">
+                    <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-white text-stroke">
                         {item.title}
                     </h2>
-                    <p className="mt-3 max-w-md text-sm font-semibold leading-relaxed text-white/85">
+                    <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-white/80">
                         {item.description}
                     </p>
                 </motion.div>

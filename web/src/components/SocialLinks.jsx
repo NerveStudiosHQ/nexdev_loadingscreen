@@ -9,7 +9,7 @@ import {
 import { motion } from 'framer-motion';
 import { openLink } from '../hooks/useFivemBridge.js';
 
-// `discord` and `store` render the brand SVGs that ship in html/assets/.
+// `discord` and `store` render the brand SVGs that ship in web/public/assets/.
 // Everything else falls back to a Lucide icon component.
 const SVG_ICONS = {
     discord: './assets/discord.svg',
@@ -57,7 +57,7 @@ export default function SocialLinks({ links }) {
                 <button
                     key={link.key || `${link.label}-${i}`}
                     onClick={() => openLink(link.url)}
-                    className="glass group flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-125"
+                    className="glass group flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-125"
                 >
                     <LinkIconRender icon={link.icon} />
                     {link.label}

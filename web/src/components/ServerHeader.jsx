@@ -34,7 +34,7 @@ export default function ServerHeader({ server, logo, ui }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.9, delay: 0.4 }}
-                    className={`text-xs font-semibold uppercase tracking-[0.35em] text-white/90 ${showName ? 'mt-2.5' : showLogo ? 'mt-5' : ''}`}
+                    className={`text-base font-medium text-white/75 ${showName ? 'mt-2.5' : showLogo ? 'mt-5' : ''}`}
                 >
                     {server.tagline}
                 </motion.p>

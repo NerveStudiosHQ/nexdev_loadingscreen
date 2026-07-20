@@ -55,7 +55,10 @@ export default function App() {
                 `pointer-events-none` so the bar's hit area doesn't swallow
                 clicks on the bottom-row social links sitting underneath it. */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
-                <ProgressBar progress={progress} />
+                <ProgressBar
+                    progress={progress}
+                    label={strings?.loadingLabel || t('ui.loadingLabel')}
+                />
             </div>
 
             <EnterServer ready={ready} label={strings?.enterButton || t('ui.enterButton')} />
@@ -84,10 +87,10 @@ const LoadingScreen = memo(function LoadingScreen({
                 )}
                 {ui.showVersion && (
                     <div className="text-right">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.4em] text-white/80">
+                        <p className="text-xs font-medium text-white/60">
                             {strings.versionLabel || t('ui.versionLabel')}
                         </p>
-                        <p className="text-sm font-bold tabular-nums text-white">
+                        <p className="text-sm font-semibold tabular-nums text-white">
                             v{server.version}
                         </p>
                     </div>

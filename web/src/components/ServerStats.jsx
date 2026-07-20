@@ -78,10 +78,10 @@ function StatRow({ icon: Icon, label, value }) {
                 <Icon size={14} strokeWidth={2.5} className="text-black" />
             </div>
             <div className="flex flex-col">
-                <p className="text-[9px] font-bold uppercase tracking-[0.35em] text-white/65">
+                <p className="text-[11px] font-medium leading-snug text-white/60">
                     {label}
                 </p>
-                <p className="text-sm font-bold tabular-nums leading-tight text-white">
+                <p className="text-sm font-semibold tabular-nums leading-tight text-white">
                     {value}
                 </p>
             </div>
@@ -132,7 +132,7 @@ export default function ServerStats({ stats, t }) {
             )}
 
             {!stats.live && (
-                <p className="-mt-1 text-[9px] font-bold uppercase tracking-[0.3em] text-white/40">
+                <p className="-mt-1 text-[11px] font-medium text-white/40">
                     {t('stats.waitingForServer')}
                 </p>
             )}

@@ -1,12 +1,17 @@
 import { motion } from 'framer-motion';
 
-export default function ProgressBar({ progress }) {
+export default function ProgressBar({ progress, label }) {
     const pct = Math.round(progress * 100);
     return (
         <div>
-            <div className="flex items-center justify-end gap-6 px-10 pb-4">
-                <p className="text-stroke text-6xl font-black tabular-nums leading-none text-white">
-                    {pct}<span className="text-3xl font-bold text-white/65">%</span>
+            {/* Right-aligned next to the percentage — the bottom-left corner
+                belongs to the social link buttons and must stay clear. */}
+            <div className="flex items-baseline justify-end gap-3 px-10 pb-4">
+                {label && (
+                    <p className="text-sm font-medium text-white/60">{label}</p>
+                )}
+                <p className="text-stroke text-6xl font-extrabold tabular-nums leading-none text-white">
+                    {pct}<span className="ml-1 text-3xl font-medium text-white/60">%</span>
                 </p>
             </div>
             <div className="relative h-1.5 w-full overflow-hidden bg-white/5">

@@ -22,7 +22,7 @@ export default {
                 },
             },
             fontFamily: {
-                display: ['Inter', 'system-ui', 'sans-serif'],
+                display: ['Exo', 'system-ui', 'sans-serif'],
             },
             keyframes: {
                 float: {

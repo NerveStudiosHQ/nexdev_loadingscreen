@@ -18,7 +18,7 @@ export default function EnterServer({ ready, label }) {
                         animate={{ scale: 1, y: 0 }}
                         transition={{ type: 'spring', stiffness: 160, damping: 18 }}
                         onClick={enterServer}
-                        className="brand-gradient brand-shadow-lg group flex items-center gap-3 rounded-2xl px-10 py-5 text-xl font-extrabold uppercase tracking-[0.25em] text-white transition hover:scale-[1.03]"
+                        className="brand-gradient brand-shadow-lg group flex items-center gap-3 rounded-2xl px-10 py-5 text-xl font-bold text-black transition hover:scale-[1.03]"
                     >
                         {label}
                         <ArrowRight
