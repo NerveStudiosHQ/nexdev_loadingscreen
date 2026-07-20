@@ -35,13 +35,13 @@ Config.Server = {
 --  screen re-skins.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Theme = {
-    primary    = '#1b1b1b',                    -- main accent (vivid blue)
-    secondary  = '#96cee7',                    -- gradient companion (deep navy)
-    tertiary   = '#768ca5',                    -- subtle highlights (icy light blue)
-    text       = '#ffffff',                    -- body text color (kept white for legibility)
-    glow       = 'rgba(59, 130, 246, 0.45)',   -- soft blue glow under cards / buttons
-    cardTint   = 'rgba(20, 30, 50, 0.82)',     -- top color of glass cards (subtle blue tint)
-    cardDeep   = 'rgba(5,  10, 25, 0.92)',     -- bottom color of glass cards (deep navy)
+    primary    = '#ffffff',                    -- main accent (white)
+    secondary  = '#a3a3a3',                    -- gradient companion (mid gray)
+    tertiary   = '#e5e5e5',                    -- subtle highlights (light gray)
+    text       = '#ffffff',                    -- body text color
+    glow       = 'rgba(255, 255, 255, 0.35)',  -- soft white glow under cards / buttons
+    cardTint   = 'rgba(30, 30, 30, 0.82)',     -- top color of glass cards (charcoal)
+    cardDeep   = 'rgba(8,  8,  8,  0.92)',     -- bottom color of glass cards (near black)
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -64,7 +64,9 @@ Config.Links = {
 -- moved to locales/<Locale>.json under `ui` — edit them there.
 
 -- ─────────────────────────────────────────────────────────────────────────────
---  Asset paths — relative to html/ (the resource's loaded folder)
+--  Asset paths — relative to web/build/ (the folder the resource serves).
+--  Source files live in web/public/assets/ and are copied into web/build/
+--  by `bun run build`.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Assets = {
     serverLogo = './assets/logo.png',           -- big server logo in the center
@@ -73,8 +75,8 @@ Config.Assets = {
 -- ─────────────────────────────────────────────────────────────────────────────
 --  Music
 --
---  Drop .mp3 files into html/assets/audio and cover art into html/assets/images,
---  then reference them here. `video` is optional — a remote URL or a local
+--  Drop .mp3 files into web/public/assets/audio and cover art into
+--  web/public/assets/images, run `bun run build`, then reference them here. `video` is optional — a remote URL or a local
 --  ./assets/videos/foo.mp4 to play as the background while that track is on.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Songs = {
@@ -191,4 +193,4 @@ Config.UI = {
 Config.ReadyDelay = 1500
 
 -- Whether the player must click "Enter Server" or the screen auto-dismisses.
-Config.RequireClick = true
+Config.RequireClick = false
