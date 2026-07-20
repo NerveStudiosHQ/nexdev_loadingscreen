@@ -25,8 +25,8 @@ local function collectStats()
     }
 end
 
--- Snapshot lua/config.lua into html/config.js at every resource start AND
--- whenever the live stats change.
+-- Snapshot lua/config.lua into web/build/config.js at every resource start
+-- AND whenever the live stats change.
 --
 -- This is the key to instant-paint: the loadscreen HTML loads inside CEF
 -- BEFORE the client_script Lua side has had a chance to run (asset
@@ -77,7 +77,7 @@ local function writeConfigSnapshot()
     local body =
         '// AUTO-GENERATED at resource start from lua/config.lua. Do not edit.\n'
         .. 'window.__nexConfig = ' .. json.encode(payload) .. ';\n'
-    SaveResourceFile(GetCurrentResourceName(), 'html/config.js', body, -1)
+    SaveResourceFile(GetCurrentResourceName(), 'web/build/config.js', body, -1)
 end
 
 AddEventHandler('onResourceStart', function(resource)

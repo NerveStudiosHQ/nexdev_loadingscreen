@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
-// `window.__nexConfig` is injected by html/config.js — a snapshot of
-// lua/config.lua written by server.lua at every resource start, loaded by
-// index.html BEFORE the React bundle. So when this module first evaluates,
+// `window.__nexConfig` is injected by config.js — a snapshot of
+// lua/config.lua (web/build/config.js, rewritten by server.lua at every
+// resource start; web/public/config.js during dev) loaded by index.html
+// BEFORE the React bundle. So when this module first evaluates,
 // every config value is already in memory. That's how the loading screen
 // paints the full UI on its very first frame instead of waiting for
 // client.lua's pushConfig() (which can't fire until the resource is past

@@ -9,7 +9,7 @@
 --                        keys without the Lua fallback chain.
 --     • BuildUIPayload() config + locale resolved into the exact table shape
 --                        the React UI expects. Used by BOTH server.lua (the
---                        html/config.js snapshot) and client.lua (the
+--                        web/build/config.js snapshot) and client.lua (the
 --                        `nex:config` loading-screen message) so the two
 --                        delivery paths can never drift apart.
 --

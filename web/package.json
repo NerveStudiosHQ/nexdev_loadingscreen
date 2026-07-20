@@ -5,10 +5,10 @@
   "description": "NEX Loading Screen — premium FiveM loading experience built with React, Vite and Tailwind.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "clean": "node -e \"const fs=require('fs');for (const f of ['../html/index.html','../html/main.js','../html/main.css']) try{fs.rmSync(f,{force:true})}catch(e){};try{fs.rmSync('../html/assets/build',{recursive:true,force:true})}catch(e){}\""
+    "dev": "bunx --bun vite",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview",
+    "clean": "bun -e \"require('fs').rmSync('build',{recursive:true,force:true})\""
   },
   "dependencies": {
     "framer-motion": "^11.3.19",

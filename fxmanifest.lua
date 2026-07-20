@@ -6,7 +6,7 @@ author 'NEX.dev (donk)'
 description 'NEX Loading Screen — premium FiveM loading experience'
 version '1.0.0'
 
-loadscreen 'html/index.html'
+loadscreen 'web/build/index.html'
 loadscreen_manual_shutdown 'yes'
 loadscreen_cursor 'yes'
 
@@ -22,11 +22,11 @@ shared_scripts {
 }
 
 files {
-    'html/index.html',
-    'html/main.js',
-    'html/main.css',
-    'html/config.js',          -- snapshot of lua/config.lua, written at resource start
-    'html/assets/**/*',
+    'web/build/index.html',
+    'web/build/main.js',
+    'web/build/main.css',
+    'web/build/config.js',     -- snapshot of lua/config.lua, written at resource start
+    'web/build/assets/**/*',
     'locales/*.json',
 }
 

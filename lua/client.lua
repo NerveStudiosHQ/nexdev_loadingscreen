@@ -29,14 +29,14 @@ end
 local function pushConfig()
     -- BuildUIPayload (lua/locale.lua) resolves Config + the active locale
     -- into the exact shape the React UI expects — same builder server.lua
-    -- uses for the html/config.js snapshot, so the two paths never drift.
+    -- uses for the web/build/config.js snapshot, so the two paths never drift.
     local payload = BuildUIPayload()
     payload.eventName = 'nex:config'
     sendUI(payload)
 end
 
 -- Belt-and-braces config push for the rare edge case where the NUI loaded
--- BEFORE server.lua wrote html/config.js (very first server boot on a fresh
+-- BEFORE server.lua wrote web/build/config.js (very first server boot on a fresh
 -- install). In the normal path, window.__nexConfig is already populated
 -- from the snapshot file by the time React mounts, so these pushes are
 -- merged-and-discarded by the React side's shallowMerge.

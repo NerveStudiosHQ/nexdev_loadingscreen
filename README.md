@@ -62,8 +62,8 @@ Available icons: `discord`, `store`, `globe`, `twitter`, `youtube`,
 
 ### Music
 
-Drop `.mp3` files into `html/assets/audio/` and cover art into
-`html/assets/images/`, then list them:
+Drop `.mp3` files into `web/public/assets/audio/` and cover art into
+`web/public/assets/images/`, run `bun run build` in `web/`, then list them:
 
 ```lua
 Config.Songs = {
@@ -79,7 +79,8 @@ Config.Songs = {
 
 ### Server logo
 
-Replace `html/assets/logo.png` with your own image, or change the path:
+Replace `web/public/assets/logo.png` with your own image (then `bun run
+build` in `web/`), or change the path:
 
 ```lua
 Config.Assets.serverLogo = './assets/my-logo.png'

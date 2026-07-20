@@ -2,16 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import obfuscator from 'rollup-plugin-obfuscator';
 
-// Vite root is this `web/` folder. Build output is written to ../html so
-// FiveM (which is pointed at html/index.html via fxmanifest) loads the
-// compiled, obfuscated bundle. Only ../html ships — the web/ folder stays
-// on your dev machine.
+// Vite root is this `web/` folder. `bun run build` writes the compiled,
+// obfuscated bundle to web/build/ — the folder FiveM serves (fxmanifest's
+// loadscreen points at web/build/index.html).
 //
-// During `npm run dev`, publicDir is pointed at ../html so the dev server
-// serves the audio/, images/ and logo.png from html/assets/* at /assets/*.
-// During `npm run build` we set publicDir: false to prevent Vite from
-// trying to copy html/ into itself.
-export default defineConfig(({ command }) => ({
+// Static runtime files (audio/, images/, logo.png, the config.js dev
+// snapshot) live in web/public/ and are copied into build/ on every build;
+// `bun run dev` serves them at /assets/* and /config.js automatically.
+export default defineConfig(() => ({
     plugins: [
         react(),
         obfuscator({
@@ -49,19 +47,13 @@ export default defineConfig(({ command }) => ({
         }),
     ],
     base: './',
-    publicDir: command === 'serve' ? '../html' : false,
     server: {
         port: 5173,
         open: true,
-        fs: {
-            // Permit Vite to read files outside the `web/` root so the dev
-            // server can serve ../html/assets/* to the browser.
-            allow: ['..'],
-        },
     },
     build: {
-        outDir: '../html',
-        emptyOutDir: false, // preserve html/assets/{audio,images}
+        outDir: 'build',
+        emptyOutDir: true,
         assetsDir: 'assets/build',
         cssCodeSplit: false,
         minify: 'terser',

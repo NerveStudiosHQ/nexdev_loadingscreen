@@ -3,12 +3,12 @@ web/.vite/
 web/dist/
 *.log
 
-# Built artifacts that ship to FiveM live in html/ — keep them, but
-# ignore any stray dev caches Vite might drop.
-html/.vite/
+# Rewritten inside the shipped resource by server.lua at every resource
+# start — the build-time copy (from web/public/config.js) would churn on
+# live servers if tracked.
+web/build/config.js
 
 # Editor noise
 .DS_Store
 .vscode/
 .idea/
-html/config.js
