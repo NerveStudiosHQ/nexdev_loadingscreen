@@ -185,7 +185,7 @@ export function openLink(url) {
 }
 
 export function enterServer() {
-    const resName = (window.GetParentResourceName && window.GetParentResourceName()) || 'nex_loadingscreen';
+    const resName = (window.GetParentResourceName && window.GetParentResourceName()) || 'nexdev_loadingscreen';
     return fetch(`https://${resName}/nex:enter`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

@@ -1,11 +1,11 @@
 # NEX Loading Screen
 
-> Premium FiveM loading screen by **NEX Development** | **Donk**.
+> Premium FiveM loading screen by **NEX.dev** | **Donk**.
 
 ## Install
 
 1. Drop the folder into your server's `resources/` directory.
-2. Add `ensure nex_loadingscreen` to your `server.cfg`.
+2. Add `ensure nexdev_loadingscreen` to your `server.cfg`.
 3. Restart the server.
 
 That's it. The loading screen will appear the next time a player connects.
@@ -18,7 +18,7 @@ color, link, song, tip, and toggle on the loading screen is in there.
 After editing `config.lua`, restart the resource:
 
 ```
-restart nex_loadingscreen
+restart nexdev_loadingscreen
 ```
 
 ## Quick recipes
@@ -159,9 +159,9 @@ join and leave.
 
 ## Support
 
-Issues, custom theming, or feature requests — reach out to **NEX Development**
+Issues, custom theming, or feature requests — reach out to **NEX.dev**
 on Discord.
 
 ---
 
-Made by **NEX Development** | **Donk**
+Made by **NEX.dev** | **Donk**

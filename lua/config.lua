@@ -35,9 +35,9 @@ Config.Server = {
 --  screen re-skins.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Theme = {
-    primary    = '#3b82f6',                    -- main accent (vivid blue)
-    secondary  = '#1e40af',                    -- gradient companion (deep navy)
-    tertiary   = '#93c5fd',                    -- subtle highlights (icy light blue)
+    primary    = '#1b1b1b',                    -- main accent (vivid blue)
+    secondary  = '#96cee7',                    -- gradient companion (deep navy)
+    tertiary   = '#768ca5',                    -- subtle highlights (icy light blue)
     text       = '#ffffff',                    -- body text color (kept white for legibility)
     glow       = 'rgba(59, 130, 246, 0.45)',   -- soft blue glow under cards / buttons
     cardTint   = 'rgba(20, 30, 50, 0.82)',     -- top color of glass cards (subtle blue tint)
@@ -54,8 +54,8 @@ Config.Theme = {
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Links = {
     { key = 'discord', icon = 'discord', enabled = true, url = 'https://discord.gg/nexdev' },
-    { key = 'store',   icon = 'store',   enabled = true, url = 'https://nexdevelopment.tebex.io/' },
-    { key = 'website', icon = 'globe',   enabled = true, url = 'https://nexdevelopment.xyz' },
+    { key = 'store',   icon = 'store',   enabled = true, url = 'https://nexdev.store/' },
+    { key = 'website', icon = 'globe',   enabled = true, url = 'https://nexdev.store' },
     -- Add as many extra rows as you like. Available icons:
     -- 'discord' | 'store' | 'globe' | 'twitter' | 'youtube' | 'instagram' | 'github' | 'link'
 }
@@ -172,7 +172,7 @@ Config.UI = {
     showTips        = true,
     showSocialLinks = true,
     showVersion     = true,
-    showBrandLogo   = false,   -- "Created by NEX Development" watermark (bottom-right)
+    showBrandLogo   = false,   -- "Created by NEX.dev" watermark (bottom-right)
 
     -- Visual layers
     showStats       = true,   -- top-left server stats panel

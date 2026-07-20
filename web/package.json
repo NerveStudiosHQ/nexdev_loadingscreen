@@ -1,5 +1,5 @@
 {
-  "name": "nex_loadingscreen",
+  "name": "nexdev_loadingscreen",
   "private": true,
   "version": "2.0.0",
   "description": "NEX Loading Screen — premium FiveM loading experience built with React, Vite and Tailwind.",

@@ -1,10 +1,10 @@
 fx_version 'cerulean'
 game 'gta5'
 
-name 'nex_loadingscreen'
-author 'NEX.dev (donk & wreckz)'
+name 'nexdev_loadingscreen'
+author 'NEX.dev (donk)'
 description 'NEX Loading Screen — premium FiveM loading experience'
-version '1.0.6'
+version '1.0.0'
 
 loadscreen 'html/index.html'
 loadscreen_manual_shutdown 'yes'

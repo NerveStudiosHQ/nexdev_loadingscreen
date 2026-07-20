@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "nex_loadingscreen",
+      "name": "nexdev_loadingscreen",
       "dependencies": {
         "framer-motion": "^11.3.19",
         "lucide-react": "^0.408.0",

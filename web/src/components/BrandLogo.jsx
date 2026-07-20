@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-// The NEX Development author watermark. Visibility is controlled by
+// The NEX.dev author watermark. Visibility is controlled by
 // Config.UI.showBrandLogo — App.jsx skips rendering this component when off.
 const BRAND_LOGO =
     'https://r2.fivemanage.com/R7IAid9kRm2Lfcw4iVs2o/ZEX-dev-banner-1000x1000-removebg-preview.png';
@@ -19,7 +19,7 @@ export default function BrandLogo({ createdByLabel }) {
             </p>
             <img
                 src={BRAND_LOGO}
-                alt="NEX Development"
+                alt="NEX.dev"
                 className="brand-drop h-24 w-auto"
             />
         </motion.div>
