@@ -12,3 +12,6 @@ web/build/config.js
 .DS_Store
 .vscode/
 .idea/
+
+# Build artifact written by .github/scripts during a release run
+release-notes.md
