@@ -4,7 +4,7 @@ game 'gta5'
 name 'nexdev_loadingscreen'
 author 'NEX.dev (donk)'
 description 'NEX Loading Screen — premium FiveM loading experience'
-version '1.0.0'
+version '1.0.1'
 
 loadscreen 'web/build/index.html'
 loadscreen_manual_shutdown 'yes'

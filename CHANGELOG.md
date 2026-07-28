@@ -13,6 +13,17 @@ adheres to [Semantic Versioning](https://semver.org/).
 > subheadings — those map to the sections of the Discord announcement. Anything
 > written outside them still gets posted, it just lands under Notes.
 
+## v1.0.1 — 2026-07-28
+
+### Changed
+- The background video now plays clean, with nothing layered on top of it.
+
+### Removed
+- Ambient particle effects and the `Config.UI.showParticles` toggle.
+- The version readout in the top-right corner, along with `Config.UI.showVersion`
+  and `Config.Server.version`. Your resource version still comes from
+  `fxmanifest.lua`, so the update notifier is unaffected.
+
 ## v1.0.0 — 2026-07-26
 
 ### Notes
