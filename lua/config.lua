@@ -23,8 +23,7 @@ Config.Locale = 'en'
 --  language.
 -- ─────────────────────────────────────────────────────────────────────────────
 Config.Server = {
-    name    = 'NEX RP',
-    version = '1.0.0',
+    name = 'NEX RP',
 }
 
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -55,7 +54,7 @@ Config.Theme = {
 Config.Links = {
     { key = 'discord', icon = 'discord', enabled = true, url = 'https://discord.gg/nexdev' },
     { key = 'store',   icon = 'store',   enabled = true, url = 'https://nexdev.store/' },
-    { key = 'website', icon = 'globe',   enabled = true, url = 'https://nexdev.store' },
+    { key = 'website', icon = 'globe',   enabled = true, url = 'https://nexdev.site' },
     -- Add as many extra rows as you like. Available icons:
     -- 'discord' | 'store' | 'globe' | 'twitter' | 'youtube' | 'instagram' | 'github' | 'link'
 }
@@ -94,20 +93,20 @@ Config.Songs = {
     --     image  = './assets/images/forme.png',
     --     video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/978cf8fa-cbb3-4ef2-a605-3a28ae341dc5.mp4',
     -- },
-    {
-        name   = 'Real Big',
-        artist = 'Mannie Fresh',
-        song   = './assets/audio/RealBig.mp3',
-        image  = './assets/images/RealBig.png',
-        video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/5fb94618-1cc3-417b-9e07-41e09ffcbd2f.mp4',
-    },
-    {
-        name   = 'Bunna Summa',
-        artist = 'BunnaB',
-        song   = './assets/audio/BunnaSumma.mp3',
-        image  = './assets/images/BunnaSumma.png',
-        video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/715fe4a3-309c-4481-82d1-29fba9ff6c24.mp4',
-    },
+    -- {
+    --     name   = 'Real Big',
+    --     artist = 'Mannie Fresh',
+    --     song   = './assets/audio/RealBig.mp3',
+    --     image  = './assets/images/RealBig.png',
+    --     video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/5fb94618-1cc3-417b-9e07-41e09ffcbd2f.mp4',
+    -- },
+    -- {
+    --     name   = 'Bunna Summa',
+    --     artist = 'BunnaB',
+    --     song   = './assets/audio/BunnaSumma.mp3',
+    --     image  = './assets/images/BunnaSumma.png',
+    --     video  = 'https://r2.fivemanage.com/lvXcypMkuDhLTqKTJpzoz/715fe4a3-309c-4481-82d1-29fba9ff6c24.mp4',
+    -- },
     -- { name = 'Wanna Be', artist = 'Various', song = './assets/audio/wanna_be.mp3', image = './assets/images/glo.png' },
     -- { name = 'Thought',  artist = 'Various', song = './assets/audio/thought.mp3',  image = './assets/images/est.jpg' },
     -- { name = 'Fam',      artist = 'Various', song = './assets/audio/fam.mp3',      image = './assets/images/fam.jpg' },
@@ -173,13 +172,11 @@ Config.UI = {
     showMusicPlayer = true,
     showTips        = true,
     showSocialLinks = true,
-    showVersion     = true,
     showBrandLogo   = false,   -- "Created by NEX.dev" watermark (bottom-right)
 
     -- Visual layers
     showStats       = true,   -- top-left server stats panel
     showFeatures    = true,   -- center rotating feature cards
-    showParticles   = true,   -- floating ambient particles behind everything
     showVisualizer  = true,   -- audio bars next to track art in the music player
 
     -- Music player behavior
