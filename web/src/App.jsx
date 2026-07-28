@@ -3,7 +3,6 @@ import { useFivemBridge } from './hooks/useFivemBridge.js';
 import { useAudioPlayer } from './hooks/useAudioPlayer.js';
 import { makeT } from './i18n.js';
 import VideoBackground from './components/VideoBackground.jsx';
-import ParticleField from './components/ParticleField.jsx';
 import ServerHeader from './components/ServerHeader.jsx';
 import ServerStats from './components/ServerStats.jsx';
 import FeatureCarousel from './components/FeatureCarousel.jsx';
@@ -77,24 +76,9 @@ const LoadingScreen = memo(function LoadingScreen({
     return (
         <>
             <VideoBackground src={player.track?.video} />
-            {ui.showParticles && <ParticleField count={28} />}
 
-            <header className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-10 pt-8">
-                {ui.showStats && stats?.enabled ? (
-                    <ServerStats stats={stats} t={t} />
-                ) : (
-                    <div />
-                )}
-                {ui.showVersion && (
-                    <div className="text-right">
-                        <p className="text-xs font-medium text-white/60">
-                            {strings.versionLabel || t('ui.versionLabel')}
-                        </p>
-                        <p className="text-sm font-semibold tabular-nums text-white">
-                            v{server.version}
-                        </p>
-                    </div>
-                )}
+            <header className="absolute inset-x-0 top-0 z-20 flex items-start px-10 pt-8">
+                {ui.showStats && stats?.enabled && <ServerStats stats={stats} t={t} />}
             </header>
 
             <main className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-full flex-col items-center justify-center gap-10 px-10 pb-64 pt-32">

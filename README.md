@@ -23,13 +23,12 @@ restart nexdev_loadingscreen
 
 ## Quick recipes
 
-### Server name, tagline, version
+### Server name and tagline
 
 ```lua
 Config.Server = {
     name    = 'Your Server',
     tagline = 'Your tagline here.',
-    version = '1.0.0',
 }
 ```
 
@@ -41,8 +40,7 @@ Config.Theme.secondary = '#3b82f6'                 -- gradient pair
 Config.Theme.glow      = 'rgba(34, 211, 238, 0.5)' -- soft glow
 ```
 
-Every button, progress bar fill, icon accent and floating particle re-tints
-automatically.
+Every button, progress bar fill and icon accent re-tints automatically.
 
 ### Social buttons (bottom-left)
 
@@ -98,13 +96,11 @@ Config.UI.showServerTagline = false
 Config.UI.showMusicPlayer = false
 Config.UI.showTips        = false
 Config.UI.showSocialLinks = false
-Config.UI.showVersion     = false
 Config.UI.showBrandLogo   = false   -- "Created by NEX" watermark (bottom-right)
 
 -- Decorations
 Config.UI.showStats      = false   -- top-left stats panel
 Config.UI.showFeatures   = false   -- center rotating cards
-Config.UI.showParticles  = false   -- floating ambient particles
 Config.UI.showVisualizer = false   -- audio bars in the music player
 ```
 

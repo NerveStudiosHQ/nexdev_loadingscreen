@@ -136,7 +136,7 @@ function BuildUIPayload()
         server       = server,
         theme        = Config.Theme,
         links        = links,
-        strings      = Locale.ui or {},   -- versionLabel / loadingLabel / enterButton / createdBy
+        strings      = Locale.ui or {},   -- loadingLabel / enterButton / createdBy
         assets       = Config.Assets,
         songs        = Config.Songs,
         tips         = tips,

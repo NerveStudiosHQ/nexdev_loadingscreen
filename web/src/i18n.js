@@ -13,7 +13,6 @@
 
 const EN = {
     ui: {
-        versionLabel: 'Version',
         loadingLabel: 'Loading the city…',
         enterButton: 'Enter Server',
         createdBy: 'Created by',

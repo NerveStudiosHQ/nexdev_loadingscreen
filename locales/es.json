@@ -3,7 +3,6 @@
     "tagline": "Donde la ciudad nunca duerme."
   },
   "ui": {
-    "versionLabel": "Versión",
     "loadingLabel": "Cargando la ciudad…",
     "enterButton": "Entrar al servidor",
     "createdBy": "Creado por"

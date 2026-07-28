@@ -27,7 +27,7 @@
         text-rendering: optimizeLegibility;
     }
     body {
-        background: radial-gradient(circle at top, #1a1a1a 0%, #000000 70%);
+        background: #000000;
     }
     /* Force Exo on every element so no system stack sneaks in (e.g. via
        Tailwind's preflight on <button>, <input>, <code>). */
@@ -92,15 +92,6 @@
     .brand-drop { filter: drop-shadow(0 8px 32px var(--brand-glow)); }
 }
 
-/* translate3d forces GPU compositing — much cheaper than 2D translate which
-   can fall back to the CPU paint path on some drivers. No scale animation
-   either; scaling forces a re-rasterize each frame. */
-@keyframes particle-float {
-    0%   { transform: translate3d(0, 0, 0); }
-    50%  { transform: translate3d(var(--drift-x, 40px), var(--drift-y, -40px), 0); }
-    100% { transform: translate3d(0, 0, 0); }
-}
-
 @keyframes viz-pulse {
     from { height: var(--viz-min, 25%); }
     to   { height: var(--viz-max, 90%); }
@@ -109,18 +100,6 @@
 @keyframes video-fade-in {
     from { opacity: 0; }
     to   { opacity: 1; }
-}
-
-/* Aurora: rotation only on the transform axis, no positional offset (that
-   forces a full layer rebuild). Slowed to 45s so any per-frame work is
-   amortized over more time. */
-@keyframes aurora {
-    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-    100% { transform: translate3d(0, 0, 0) rotate(360deg); }
-}
-.aurora-layer {
-    animation: aurora 45s linear infinite;
-    will-change: transform;
 }
 
 input[type='range'] {
