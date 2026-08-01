@@ -1,4 +1,4 @@
--- NEX Loading Screen — server bridge
+-- NEX.dev Loading Screen — server bridge
 -- Pushes live server stats (player count, max players, uptime) to every
 -- connected client so the loading-screen UI shows real data instead of the
 -- placeholder numbers in config.lua.
@@ -30,7 +30,7 @@ end
 --
 -- This is the key to instant-paint: the loadscreen HTML loads inside CEF
 -- BEFORE the client_script Lua side has had a chance to run (asset
--- download happens in between), and net events (nex:stats) can't reliably
+-- download happens in between), and net events (nexdev_loadingscreen:stats) can't reliably
 -- reach a client whose network session isn't up yet — which is exactly the
 -- case during the loading screen. Without this snapshot, the React app
 -- would see nothing config-driven until client.lua's pushConfig() finally
@@ -51,7 +51,7 @@ local function writeConfigSnapshot()
     -- BuildUIPayload (lua/locale.lua) resolves Config + the active locale —
     -- link labels, feature-card copy, tips, the merged `locale` table — into
     -- the exact shape the React UI expects. Same builder client.lua uses for
-    -- its nex:config push, so the two paths never drift.
+    -- its nexdev_loadingscreen:config push, so the two paths never drift.
     local payload = BuildUIPayload()
 
     -- Merge the static Config.Stats (enabled/showClock/timezone/…) with the
@@ -90,11 +90,11 @@ end)
 writeConfigSnapshot()
 
 local function pushAll()
-    TriggerClientEvent('nex:stats', -1, collectStats())
+    TriggerClientEvent('nexdev_loadingscreen:stats', -1, collectStats())
 end
 
 local function pushOne(source)
-    TriggerClientEvent('nex:stats', source, collectStats())
+    TriggerClientEvent('nexdev_loadingscreen:stats', source, collectStats())
 end
 
 -- Periodic broadcast keeps every already-connected client in sync via net
@@ -142,6 +142,6 @@ end)
 -- Loading-screen clients also explicitly ask for stats once their NUI is
 -- ready. Redundant with the burst above, but covers reconnects and the case
 -- where a push lands before the client.lua's RegisterNetEvent is wired.
-RegisterNetEvent('nex:requestStats', function()
+RegisterNetEvent('nexdev_loadingscreen:requestStats', function()
     pushOne(source)
 end)

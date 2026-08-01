@@ -27,7 +27,7 @@ export function useAudioPlayer(songs, { autoplay = true, initialVolume = 0.5 } =
     const track = songs[safeIndex] || null;
 
     // Track the URL currently loaded into the <audio> element. If a redundant
-    // nex:config push from client.lua replaces `songs[]` with a new array of
+    // nexdev_loadingscreen:config push from client.lua replaces `songs[]` with a new array of
     // semantically-identical objects, `track` becomes a new reference even
     // though the underlying audio file hasn't changed — we MUST NOT reset
     // a.src / a.currentTime in that case (that's what was making the song

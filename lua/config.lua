@@ -1,4 +1,4 @@
--- NEX Loading Screen — shared config
+-- NEX.dev Loading Screen — shared config
 -- Everything in this file is forwarded to the React UI at runtime so you can
 -- customize the loading screen without ever rebuilding the bundle.
 

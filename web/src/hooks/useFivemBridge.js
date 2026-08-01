@@ -12,7 +12,7 @@ const BOOT = (typeof window !== 'undefined' && window.__nexConfig) || null;
 
 // Shallow merge that returns the previous reference when nothing actually
 // changed. Lets React.memo skip re-renders for the LoadingScreen subtree
-// when client.lua re-pushes the same nex:config 120 times during boot.
+// when client.lua re-pushes the same nexdev_loadingscreen:config 120 times during boot.
 function shallowMerge(prev, incoming) {
     if (!incoming) return prev;
     let changed = false;
@@ -45,7 +45,7 @@ function arrayEqual(a, b) {
 // lua/config.lua is authoritative — there are NO JavaScript defaults. The
 // React app starts with the BOOT snapshot from window.__nexConfig (also
 // sourced from lua/config.lua) and then accepts live overrides via the
-// `nex:config` message from client.lua.
+// `nexdev_loadingscreen:config` message from client.lua.
 //
 // Also applies Config.Theme as CSS custom properties on <html> so every
 // gradient / glow in the UI re-skins live when the theme changes.
@@ -115,7 +115,7 @@ export function useFivemBridge() {
                 case 'loadProgress':
                     if (typeof data.loadFraction === 'number') queueProgress(data.loadFraction);
                     break;
-                case 'nex:config':
+                case 'nexdev_loadingscreen:config':
                     // Every callback uses shallowMerge so when the data is
                     // unchanged (e.g. client.lua keeps re-pushing the same
                     // snapshot during its early-boot loop), setState is a
@@ -139,13 +139,13 @@ export function useFivemBridge() {
                     if (data.locale)   setLocale((l)    => l || data.locale);
                     setConfigLoaded(true);
                     break;
-                case 'nex:stats':
+                case 'nexdev_loadingscreen:stats':
                     // Live data pushed from server.lua — player count, max
                     // players, uptime in seconds. Merges over the static
                     // placeholder values from Config.Stats.
                     if (data.stats) setStats((s) => shallowMerge(s, { ...data.stats, live: true }));
                     break;
-                case 'nex:ready':
+                case 'nexdev_loadingscreen:ready':
                     setProgress(1);
                     setReady(true);
                     break;
@@ -187,7 +187,7 @@ export function openLink(url) {
 
 export function enterServer() {
     const resName = (window.GetParentResourceName && window.GetParentResourceName()) || 'nexdev_loadingscreen';
-    return fetch(`https://${resName}/nex:enter`, {
+    return fetch(`https://${resName}/nexdev_loadingscreen:enter`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: '{}',

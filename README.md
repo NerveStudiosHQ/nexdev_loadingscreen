@@ -1,4 +1,4 @@
-# NEX Loading Screen
+# nexdev_loadingscreen
 
 > Premium FiveM loading screen by **NEX.dev** | **Donk**.
 
@@ -96,7 +96,7 @@ Config.UI.showServerTagline = false
 Config.UI.showMusicPlayer = false
 Config.UI.showTips        = false
 Config.UI.showSocialLinks = false
-Config.UI.showBrandLogo   = false   -- "Created by NEX" watermark (bottom-right)
+Config.UI.showBrandLogo   = false   -- "Created by NEX.dev" watermark (bottom-right)
 
 -- Decorations
 Config.UI.showStats      = false   -- top-left stats panel

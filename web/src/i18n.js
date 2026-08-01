@@ -3,7 +3,7 @@
 // The Lua side (lua/locale.lua) merges locales/<Config.Locale>.json over
 // locales/en.json and ships the result as `locale` inside the same payload as
 // the rest of the config — baked into window.__nexConfig by server.lua's
-// config.js snapshot, and re-pushed live via the `nex:config`
+// config.js snapshot, and re-pushed live via the `nexdev_loadingscreen:config`
 // loading-screen message from client.lua.
 //
 // EN below is the last-resort default map: it only renders when no locale

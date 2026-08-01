@@ -1,4 +1,4 @@
--- NEX Loading Screen — client bridge
+-- NEX.dev Loading Screen — client bridge
 -- Forwards every section of Config to the React UI, then shuts the loading
 -- screen down once the player is fully spawned in the world.
 
@@ -31,7 +31,7 @@ local function pushConfig()
     -- into the exact shape the React UI expects — same builder server.lua
     -- uses for the web/build/config.js snapshot, so the two paths never drift.
     local payload = BuildUIPayload()
-    payload.eventName = 'nex:config'
+    payload.eventName = 'nexdev_loadingscreen:config'
     sendUI(payload)
 end
 
@@ -53,7 +53,7 @@ CreateThread(function()
 end)
 
 -- Listen for the React UI signalling the player clicked "Enter Server".
-RegisterNUICallback('nex:enter', function(_, cb)
+RegisterNUICallback('nexdev_loadingscreen:enter', function(_, cb)
     shutdownLoadingScreen()
     cb({ ok = true })
 end)
@@ -63,10 +63,10 @@ end)
 -- Config.Stats so the moment real data arrives, the panel updates.
 local cachedStats = nil
 
-RegisterNetEvent('nex:stats', function(stats)
+RegisterNetEvent('nexdev_loadingscreen:stats', function(stats)
     if type(stats) ~= 'table' then return end
     cachedStats = stats
-    sendUI({ eventName = 'nex:stats', stats = stats })
+    sendUI({ eventName = 'nexdev_loadingscreen:stats', stats = stats })
 end)
 
 -- Actively request stats during the loading window AND replay the cached
@@ -83,17 +83,17 @@ end)
 CreateThread(function()
     for _ = 1, 30 do
         if shutdown then return end
-        TriggerServerEvent('nex:requestStats')
+        TriggerServerEvent('nexdev_loadingscreen:requestStats')
         if cachedStats then
-            sendUI({ eventName = 'nex:stats', stats = cachedStats })
+            sendUI({ eventName = 'nexdev_loadingscreen:stats', stats = cachedStats })
         end
         Wait(100)
     end
     for _ = 1, 20 do
         if shutdown then return end
-        TriggerServerEvent('nex:requestStats')
+        TriggerServerEvent('nexdev_loadingscreen:requestStats')
         if cachedStats then
-            sendUI({ eventName = 'nex:stats', stats = cachedStats })
+            sendUI({ eventName = 'nexdev_loadingscreen:stats', stats = cachedStats })
         end
         Wait(500)
     end
@@ -104,7 +104,7 @@ end)
 AddEventHandler('playerSpawned', function()
     Wait(Config.ReadyDelay or 0)
     if Config.RequireClick then
-        sendUI({ eventName = 'nex:ready' })
+        sendUI({ eventName = 'nexdev_loadingscreen:ready' })
     else
         shutdownLoadingScreen()
     end

@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
---   NEX Loading Screen — Localization
+--   NEX.dev Loading Screen — Localization
 -- ════════════════════════════════════════════════════════════════════════════
 --   Loads locales/<Config.Locale>.json and exposes:
 --     • L(key, ...)      global accessor with dot-separated keys and English
@@ -10,7 +10,7 @@
 --     • BuildUIPayload() config + locale resolved into the exact table shape
 --                        the React UI expects. Used by BOTH server.lua (the
 --                        web/build/config.js snapshot) and client.lua (the
---                        `nex:config` loading-screen message) so the two
+--                        `nexdev_loadingscreen:config` loading-screen message) so the two
 --                        delivery paths can never drift apart.
 --
 --   Add a language by dropping a new locales/<code>.json next to en.json and
@@ -35,7 +35,7 @@ local requested = (Config and Config.Locale) or "en"
 Locale_Active   = LoadLocale(requested)
 if not Locale_Active then
     if requested ~= "en" then
-        print(("^1[NEX-LoadingScreen]^7 Locale '%s' not found in locales/ — falling back to 'en'."):format(tostring(requested)))
+        print(("^1[nexdev_loadingscreen]^7 Locale '%s' not found in locales/ — falling back to 'en'."):format(tostring(requested)))
     end
     Locale_Active = Locale_Fallback
 end

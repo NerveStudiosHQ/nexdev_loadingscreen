@@ -4,11 +4,11 @@ export default {
     theme: {
         extend: {
             colors: {
-                // Legacy palette kept around so any stray `nex-*` class still
+                // Legacy palette kept around so any stray `nexdev-*` class still
                 // resolves to a sensible color. Theme-aware UI should use the
                 // CSS variables (`var(--brand-primary)` / `.brand-text` /
                 // `.brand-gradient`) instead — those re-skin from Config.Theme.
-                nex: {
+                nexdev: {
                     50:  '#fafafa',
                     100: '#f4f4f5',
                     200: '#e4e4e7',
